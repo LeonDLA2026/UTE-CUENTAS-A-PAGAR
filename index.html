@@ -854,6 +854,228 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
   .vw-more-menu.on{animation:sheetin .2s ease}
   .vw-iva-mix{grid-template-columns:1fr 1fr}
 }
+/* ═════════════ FASE 2 ═════════════ */
+/* Selector de columnas */
+.tb-cols-btn{gap:6px}
+.cols-pop{position:fixed;z-index:2001;display:none;background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  box-shadow:var(--shadow);padding:8px;min-width:230px;max-height:70vh;overflow-y:auto}
+.cols-pop.on{display:block;animation:fadein .15s ease}
+.cp-title{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:6px 8px 8px}
+.cp-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600}
+.cp-item:hover{background:var(--surface2)}
+.cp-item input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.cp-item.locked{opacity:.55;cursor:default}
+.cp-item .cp-lock{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:600}
+.cp-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:6px;padding:8px 8px 2px;font-size:11.5px;color:var(--muted)}
+.cp-reset{background:none;border:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
+/* Botones "👁 Visor" (abrían un panel vacío): el visor se abre tocando una fila */
+#btn-toggle-viewer,.toolbar button[onclick="toggleViewer()"]{display:none!important}
+
+/* Navegación entre facturas en el visor */
+.vw-nav{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.vw-nav.hide{display:none}
+#btn-vw-prev,#btn-vw-next{width:32px;height:34px;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;border-radius:8px;padding:0 0 3px}
+#btn-vw-prev:disabled,#btn-vw-next:disabled{opacity:.3;cursor:default;background:none}
+.vw-nav-pos{font-size:11px;color:var(--muted);font-weight:700;min-width:38px;text-align:center;white-space:nowrap}
+
+/* Proveedores */
+.bdg-blue{background:var(--accent-soft);color:var(--accent)}
+.prov-back{display:none}
+.prov-item-name{font-size:13.5px}
+@media (max-width:767px){
+  .prov-layout{display:block}
+  .prov-lista{max-height:none;border-radius:14px}
+  .prov-items{overflow:visible}
+  .prov-item{padding:14px 16px}
+  .prov-layout:not(.show-detail) .prov-detalle{display:none}
+  .prov-layout.show-detail .prov-lista{display:none}
+  .prov-layout.show-detail .prov-back{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;margin-bottom:12px;
+    background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--accent);font:inherit;font-size:14px;font-weight:800;cursor:pointer;
+    position:sticky;top:0;z-index:5;box-shadow:var(--shadow-sm)}
+  .prov-detalle{padding:0}
+  .prov-card-head .btn{min-height:40px}
+  .prov-stats-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .prov-stat-box{min-width:0}
+  .prov-fact-section{padding:0 12px 12px}
+  .vw-nav-pos{display:none}
+}
+/* ═════════════ FASE 3 ═════════════ */
+/* Resumen (Cargar) */
+#tab-upload > .stats-row{display:none}
+.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:6px}
+.kpi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px 13px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--kc,var(--accent));color:var(--text);
+  font:inherit;cursor:pointer;transition:transform .12s,box-shadow .15s,border-color .15s;min-width:0}
+@media (hover:hover){.kpi:hover{box-shadow:var(--shadow-sm);border-color:var(--kc,var(--accent));transform:translateY(-1px)}}
+.kpi:active{transform:scale(.98)}
+.kpi:disabled{cursor:default;transform:none}
+.kpi-top{display:flex;align-items:center;gap:7px;width:100%;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.kpi-arrow{margin-left:auto;font-size:18px;line-height:1;color:var(--kc,var(--accent))}
+.kpi-n{font-size:30px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi-amt{font-size:14px;font-weight:700;color:var(--kc,var(--accent));font-variant-numeric:tabular-nums}
+.kpi-sub{font-size:11.5px;color:var(--muted);font-weight:600;min-height:15px}
+.kpi-sub.alert{color:var(--red)}
+.k-rev{--kc:var(--yellow)} .k-pagar{--kc:var(--green)} .k-circ{--kc:var(--orange)} .k-pag{--kc:var(--purple)}
+.kpi-total{font-size:12px;color:var(--muted);margin:0 0 16px 2px}
+.upload-area{padding:26px 20px}
+.upload-icon{font-size:34px}
+
+/* Carga manual */
+.manual-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin:14px 0}
+.manual-sum{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;border-radius:14px}
+.manual-sum::-webkit-details-marker{display:none}
+.manual-sum:hover{background:var(--hover)}
+.ms-ico{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ms-txt{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.ms-txt strong{font-size:14px}
+.ms-txt small{font-size:12px;color:var(--muted)}
+.ms-chev{font-size:22px;color:var(--muted);transition:transform .15s}
+.manual-box[open] .ms-chev{transform:rotate(90deg)}
+.manual-box[open] .manual-sum{border-bottom:1px solid var(--border);border-radius:14px 14px 0 0}
+.manual-form{padding:14px 16px 16px}
+.mf-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.manual-form .vf-input{padding:8px 10px;font-size:13px;border-radius:8px}
+.manual-form .vf-row{gap:4px}
+.manual-form .vw-grid{gap:10px 12px}
+.req{color:var(--red);font-weight:800}
+.vf-hint{font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);opacity:.8;margin-left:4px}
+.vf-help{font-size:11.5px;color:var(--muted);line-height:1.4}
+.mf-foot{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mf-error{flex:1;color:var(--red);font-size:12.5px;font-weight:600;min-width:200px}
+
+/* Estados vacíos */
+.empty:has(.ux-empty)::before{display:none}
+.ux-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.ux-ico{font-size:34px;line-height:1.2}
+.ux-title{font-size:15px;font-weight:800;color:var(--text)}
+.ux-text{font-size:13px;color:var(--muted);max-width:420px;line-height:1.45}
+.ux-btn{margin-top:8px}
+
+/* Auditoría */
+#audit-list{padding:0 0 6px}
+.audit-day{position:sticky;top:0;z-index:1;background:var(--surface2);padding:7px 16px;font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.6px;color:var(--muted);border-bottom:1px solid var(--border)}
+.audit-row{align-items:center;gap:14px;padding:11px 16px}
+.audit-row.clickable{cursor:pointer}
+.audit-row.clickable:hover{background:var(--hover)}
+.audit-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;margin:0;
+  background:var(--surface2);flex-shrink:0}
+.t-carga .audit-icon{background:var(--accent-soft)}
+.t-estado .audit-icon,.t-aprobacion .audit-icon{background:rgba(34,197,94,.13)}
+.t-pago .audit-icon{background:rgba(167,139,250,.16)}
+.t-edicion .audit-icon,.t-ocr .audit-icon{background:rgba(245,158,11,.13)}
+.t-eliminacion .audit-icon,.t-rechazo .audit-icon{background:rgba(239,68,68,.13)}
+.audit-action{font-size:13.5px;line-height:1.35}
+.audit-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.a-type{font-weight:700}
+.a-user{font-weight:600}
+.a-chip{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:1px 8px;font-weight:600;white-space:nowrap}
+.audit-side{text-align:right;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.audit-time{font-size:12px;font-weight:700;color:var(--muted)}
+.audit-go{font-size:11.5px;font-weight:800;color:var(--accent)}
+
+/* Admin */
+.admin-user-row{gap:14px;padding:12px 16px}
+.admin-user-row.inactive{opacity:.6}
+.au-avatar{width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inactive .au-avatar{background:var(--muted)}
+.au-you{font-size:10px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:10px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+.au-tags{display:flex;gap:6px;flex-wrap:wrap}
+.au-role,.au-state{font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.au-role{background:var(--accent-soft);color:var(--accent)}
+.au-role.r-admin{background:rgba(167,139,250,.16);color:var(--purple)}
+.au-role.r-aprobador{background:rgba(34,197,94,.13);color:var(--green)}
+.au-role.r-control_gestion{background:rgba(245,158,11,.14);color:var(--yellow)}
+.au-state.on{background:rgba(34,197,94,.12);color:var(--green)}
+.au-state.off{background:rgba(239,68,68,.12);color:var(--red)}
+.au-actions{display:flex;gap:6px}
+.au-del{color:var(--red)}
+
+/* Separadores que respetan el tema claro */
+.audit-row,.prov-item,.admin-user-row,.prov-fact-table td{border-bottom-color:var(--row-border)!important}
+/* Botones ocupados mientras se guarda / carga */
+.btn.is-busy,.um-item.is-busy{pointer-events:none;opacity:.75}
+.btn.is-busy::before,.um-item.is-busy::before{content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;
+  border-radius:50%;animation:rot .7s linear infinite;flex-shrink:0}
+
+@media (max-width:1100px){ .kpi-row{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){ .mf-cols{grid-template-columns:1fr} }
+@media (max-width:767px){
+  .kpi-row{gap:8px}
+  .kpi{padding:12px 12px 11px}
+  .kpi-n{font-size:26px}
+  .kpi-amt{font-size:13px}
+  .kpi-top{font-size:10px}
+  .mf-foot .btn{flex:1;justify-content:center;min-height:46px}
+  .manual-form{padding:12px}
+  #tab-auditoria .toolbar .filter-sel{flex:1 1 50%}
+  #tab-auditoria .toolbar .btn{flex:0 1 auto}
+  .audit-row{flex-wrap:nowrap;padding:12px}
+  .audit-side .audit-go{display:none}
+  .admin-user-row{flex-wrap:wrap;padding:12px}
+  .admin-user-info{flex:1 1 calc(100% - 60px)}
+  .au-tags{order:3;padding-left:54px}
+  .au-actions{order:4;margin-left:auto}
+  #tab-admin > div:first-child{flex-wrap:wrap;gap:10px}
+}
+/* ═════════════ CONTABLE ═════════════ */
+.ct-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.ct-head h2{font-size:18px;font-weight:800}
+.ct-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.ct-sync{font-size:11.5px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.ct-banner{display:flex;gap:10px;align-items:flex-start;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);
+  color:var(--text);border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:13px;line-height:1.45}
+.ct-banner b{color:var(--yellow)}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"per cen" "per cat";gap:14px;align-items:start}
+.ct-card-periodos{grid-area:per}
+.ct-card[data-cat="centros"]{grid-area:cen}
+.ct-card[data-cat="categorias"]{grid-area:cat}
+.ct-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.ct-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--surface2);border-bottom:1px solid var(--border)}
+.ct-card-head h3{font-size:14px;font-weight:800}
+.ct-open-form{display:flex;gap:6px;align-items:center}
+.ct-in{padding:7px 9px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit;font-size:13px;outline:none;min-width:0}
+.ct-in:focus{border-color:var(--accent)}
+.ct-help{font-size:12px;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--row-border);line-height:1.45}
+.ct-list{display:flex;flex-direction:column}
+.ct-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--row-border);min-height:54px}
+.ct-row:last-child{border-bottom:none}
+.ct-row.is-closed{background:var(--hover)}
+.ct-row.is-off{opacity:.6}
+.ct-main{flex:1;min-width:0}
+.ct-name{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-meta{font-size:11.5px;color:var(--muted);margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.ct-meta .warn{color:var(--yellow);font-weight:700}
+.ct-code{font-family:ui-monospace,Consolas,monospace;font-size:11px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0 6px;margin-left:6px;font-weight:600;color:var(--muted)}
+.ct-pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.ct-pill.open{background:rgba(34,197,94,.13);color:var(--green)}
+.ct-pill.closed{background:rgba(239,68,68,.12);color:var(--red)}
+.ct-pill.none{background:var(--surface2);color:var(--muted)}
+.ct-pill.on{background:rgba(34,197,94,.13);color:var(--green)}
+.ct-pill.off{background:var(--surface2);color:var(--muted)}
+.ct-actions{display:flex;gap:6px;flex-shrink:0}
+.ct-actions .btn{min-height:32px}
+.ct-edit{display:flex;gap:6px;flex:1;flex-wrap:wrap;align-items:center}
+.ct-edit .ct-in{flex:1 1 160px}
+.ct-edit .ct-in.code{flex:0 1 110px;font-family:ui-monospace,Consolas,monospace}
+.ct-empty{padding:18px 14px;color:var(--muted);font-size:13px;text-align:center}
+/* En el visor: clasificación bloqueada por período cerrado */
+.vw-sec.ct-locked .vw-sec-title::after{content:" · período cerrado 🔒";text-transform:none;letter-spacing:0;color:var(--red);font-weight:700}
+/* Campos que faltan para pasar a Por pagar */
+.vf-input.vf-missing{border-color:var(--red)!important;box-shadow:0 0 0 3px rgba(239,68,68,.18)}
+.ct-falta{display:inline-flex;align-items:center;gap:4px;margin-top:3px;font-size:10px;font-weight:800;color:var(--yellow);
+  background:rgba(245,158,11,.12);border-radius:6px;padding:1px 6px;white-space:normal;line-height:1.3}
+@media (max-width:1100px){ .ct-grid{grid-template-columns:1fr;grid-template-areas:"per" "cen" "cat"} }
+@media (max-width:767px){
+  .ct-head{flex-direction:column;gap:4px}
+  .ct-card-head{padding:12px}
+  .ct-open-form{width:100%}
+  .ct-open-form .ct-in{flex:1}
+  .ct-row{flex-wrap:wrap;padding:12px}
+  .ct-main{flex:1 1 calc(100% - 110px)}
+  .ct-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+  .ct-actions .btn{flex:0 0 auto;justify-content:center;min-height:38px}
+}
 </style>
 </head>
 <body>
@@ -915,6 +1137,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
   </div>
   <div class="tabs-group tabs-mgmt">
     <button class="tab" data-tab="tab-proveedores" title="Datos de proveedores, CBU y saldos"><span class="tab-ico">🏢</span><span class="tab-lbl">Proveedores</span></button>
+    <button class="tab" data-tab="tab-contable" id="tab-btn-contable" style="display:none" title="Períodos contables, centros de costo y categorías de gasto"><span class="tab-ico">📒</span><span class="tab-lbl">Contable</span></button>
     <button class="tab" data-tab="tab-auditoria" title="Registro de todas las acciones realizadas"><span class="tab-ico">📋</span><span class="tab-lbl">Auditoría</span></button>
     <button class="tab" data-tab="tab-admin" id="tab-btn-admin" style="display:none" title="Usuarios, permisos e importación"><span class="tab-ico">⚙</span><span class="tab-lbl">Admin</span></button>
   </div>
@@ -961,182 +1184,149 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
     </div>
 
 
-    <!-- Separador -->
-    <div style="display:flex;align-items:center;gap:12px;margin:16px 0 12px">
-      <div style="flex:1;height:1px;background:var(--border)"></div>
-      <span style="color:var(--muted);font-size:12px;white-space:nowrap">o cargar manualmente</span>
-      <div style="flex:1;height:1px;background:var(--border)"></div>
-    </div>
-
-    <!-- Formulario de carga manual -->
-    <div id="manual-form" style="background:var(--surface);border:1px solid var(--border);
-      border-radius:var(--r);padding:18px;margin-bottom:14px">
-      <div style="font-weight:700;font-size:14px;margin-bottom:14px;color:var(--text)">
-        ✏ Carga Manual de Factura
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Tipo *</label>
-          <select id="m-tipo" style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none" onchange="onTipoChange('m')">
-            <option value="">— Seleccionar —</option>
-            <option>Factura A</option>
-            <option>Ticket Factura A</option>
-            <option>Factura C</option>
-            <option>Factura E</option>
-            <option>Nota de Crédito A</option>
-            <option>Nota de Crédito C</option>
-            <option>Nota de Débito A</option>
-            <option>Nota de Débito C</option>
-            <option>Ticket Nota de Crédito A</option>
-            <option>Ticket Nota de Débito A</option>
-            <option>Documento Genérico</option>
-        <option>Cupón de Póliza de Seguro</option>
-            <option>Cupón de Póliza de Seguro</option>
-          </select>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Nro. Factura (XXXXXYZZZZZZZZ) *</label>
-          <input id="m-nro" placeholder="00001C00000302" maxlength="14"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;font-family:monospace"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">CUIT (sin guiones) *</label>
-          <input id="m-cuit" placeholder="30719078369" maxlength="11"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;font-family:monospace"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Proveedor *</label>
-          <input id="m-prov" placeholder="Razón Social"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Fecha de Emisión *</label>
-          <input id="m-fecha" type="date"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Total *</label>
-          <input id="m-total" type="number" step="0.01" placeholder="0.00"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;text-align:right"
-            oninput="calcularDesdeTotal()"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Neto Gravado</label>
-          <input id="m-neto" type="number" step="0.01" placeholder="0.00"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;text-align:right"
-            oninput="calcularIVA()"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Tasa IVA</label>
-          <select id="m-tasa-iva" onchange="document.getElementById('m-total')?.value ? calcularDesdeTotal() : calcularIVA()" 
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer">
-            <option value="">— Sin IVA (Monotributo/Exento) —</option>
-            <option value="21">21%</option>
-            <option value="10.5">10,5%</option>
-            <option value="27">27%</option>
-          </select>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">IVA calculado</label>
-          <input id="m-iva21" type="number" step="0.01" placeholder="0.00" readonly
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--muted);font-size:13px;outline:none;text-align:right;opacity:.7"
-            title="Calculado automáticamente desde Neto × Tasa"/>
-        </div>
-        <!-- Campos hidden para mantener compatibilidad con guardarManual() -->
-        <input id="m-iva105" type="hidden" value="0"/>
-        <input id="m-iva27"  type="hidden" value="0"/>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Otros impuestos</label>
-          <input id="m-otros" type="number" step="0.01" placeholder="0.00" oninput="document.getElementById('m-total')?.value ? calcularDesdeTotal() : calcularIVA()"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;text-align:right"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">CAE</label>
-          <input id="m-cae" placeholder="14 dígitos" maxlength="14"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;font-family:monospace"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Vencimiento CAE</label>
-          <input id="m-vcae" type="date"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Condición IVA</label>
-          <select id="m-condiva" style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer;appearance:auto">
-            <option value="">— Seleccionar —</option>
-              <option value="Responsable Monotributo">Responsable Monotributo</option>
-              <option value="Responsable Inscripto">Responsable Inscripto</option>
-              <option value="Responsable No Inscripto">Responsable No Inscripto</option>
-              <option value="Sujeto Exento">Sujeto Exento</option>
-              <option value="Proveedor del Exterior">Proveedor del Exterior</option>
-          </select>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px;grid-column:1/-1">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Concepto / Servicio</label>
-          <input id="m-concepto" placeholder="Ej: Pauta publicitaria, Servicio de limpieza, Honorarios…"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;width:100%"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Período contable</label>
-          <input id="m-periodo" type="text" placeholder="MM/AAAA" maxlength="7"
-            style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;font-family:monospace" title="Mes y año (MM/AAAA)"/>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Categoría de Gasto</label>
-          <select id="m-categoria" style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer">
-            <option value="">— Seleccionar —</option>
-            <option>Servicios Profesionales / Honorarios</option>
-            <option>Publicidad y Marketing</option>
-            <option>Alquileres</option>
-            <option>Suministros y Materiales</option>
-            <option>Tecnología y Telecomunicaciones</option>
-            <option>Mantenimiento y Reparaciones</option>
-            <option>Logística y Transporte</option>
-            <option>Seguros</option>
-            <option>Impuestos y Tasas</option>
-            <option>Gastos Bancarios</option>
-            <option>Capacitación</option>
-            <option>Otros Gastos</option>
-          </select>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">Centro de Costo / Área</label>
-          <select id="m-centro" style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer">
-            <option value="">— Seleccionar —</option>
-            <option>Administración</option>
-            <option>Comercial / Ventas</option>
-            <option>Programación / Contenidos</option>
-            <option>Técnica</option>
-            <option>Producción</option>
-            <option>Dirección</option>
-            <option>RRHH</option>
-            <option>Sistemas</option>
-          </select>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:3px;grid-column:1/-1">
-          <label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)">
-            CUIT Receptor (opcional — para verificar que la factura esté a nombre de Radio Aconcagua)
-          </label>
-          <div style="display:flex;gap:8px;align-items:center">
-            <input id="m-cuit-receptor" placeholder="${CUIT_PROPIO}" maxlength="11"
-              style="padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;font-family:monospace;width:200px"/>
-            <span style="font-size:11px;color:var(--muted)">Si difiere de <strong style="color:var(--text)">30719078369</strong>, la carga será rechazada</span>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;margin-top:14px;align-items:center">
-        <button class="btn btn-primary" id="btn-manual-save" onclick="guardarManual()">
-          💾 Guardar Factura
-        </button>
-        <button class="btn btn-ghost btn-sm" onclick="limpiarManual()">✕ Limpiar</button>
-        <span id="manual-error" style="color:var(--red);font-size:12px"></span>
-      </div>
-    </div>
+    <!-- Cola de archivos subidos (queda pegada a la zona de carga) -->
     <div class="queue" id="queue"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap" id="upload-actions" class="hidden">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px" id="upload-actions" class="hidden">
       <button class="btn btn-primary" id="btn-process-all">🔍 Procesar OCR</button>
       <button class="btn btn-ghost" id="btn-clear-queue">✕ Limpiar</button>
     </div>
+
+    <!-- Carga manual (desplegable) -->
+    <details class="manual-box" id="manual-box">
+      <summary class="manual-sum">
+        <span class="ms-ico">✏</span>
+        <span class="ms-txt"><strong>Cargar una factura a mano</strong>
+          <small>Para comprobantes sin archivo o cuando el OCR no los lee bien</small></span>
+        <span class="ms-chev">›</span>
+      </summary>
+      <div id="manual-form" class="manual-form">
+        <div class="mf-cols">
+          <section class="vw-sec">
+            <div class="vw-sec-title">Comprobante</div>
+            <div class="vw-grid">
+              <div class="vf-row"><label class="vf-label" for="m-tipo">Tipo <b class="req">*</b></label>
+                <select class="vf-input" id="m-tipo" onchange="onTipoChange('m')">
+                  <option value="">— Seleccionar —</option>
+                  <option>Factura A</option>
+                  <option>Ticket Factura A</option>
+                  <option>Factura C</option>
+                  <option>Factura E</option>
+                  <option>Nota de Crédito A</option>
+                  <option>Nota de Crédito C</option>
+                  <option>Nota de Débito A</option>
+                  <option>Nota de Débito C</option>
+                  <option>Ticket Nota de Crédito A</option>
+                  <option>Ticket Nota de Débito A</option>
+                  <option>Documento Genérico</option>
+                  <option>Cupón de Póliza de Seguro</option>
+                </select></div>
+              <div class="vf-row"><label class="vf-label" for="m-fecha">Fecha de emisión <b class="req">*</b></label>
+                <input class="vf-input" id="m-fecha" type="date"/></div>
+              <div class="vf-row span2"><label class="vf-label" for="m-nro">Nro. de comprobante <b class="req">*</b> <span class="vf-hint">XXXXXYZZZZZZZZ</span></label>
+                <input class="vf-input mono-in" id="m-nro" placeholder="00001C00000302" maxlength="14"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-cae">CAE</label>
+                <input class="vf-input mono-in" id="m-cae" placeholder="14 dígitos" maxlength="14" inputmode="numeric"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-vcae">Vto. CAE</label>
+                <input class="vf-input" id="m-vcae" type="date"/></div>
+            </div>
+          </section>
+
+          <section class="vw-sec">
+            <div class="vw-sec-title">Proveedor</div>
+            <div class="vw-grid">
+              <div class="vf-row"><label class="vf-label" for="m-cuit">CUIT <b class="req">*</b> <span class="vf-hint">sin guiones</span></label>
+                <input class="vf-input mono-in" id="m-cuit" placeholder="30719078369" maxlength="11" inputmode="numeric"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-condiva">Condición IVA</label>
+                <select class="vf-input" id="m-condiva">
+                  <option value="">— Seleccionar —</option>
+                  <option value="Responsable Monotributo">Monotributo</option>
+                  <option value="Responsable Inscripto">Resp. Inscripto</option>
+                  <option value="Responsable No Inscripto">Resp. No Inscripto</option>
+                  <option value="Sujeto Exento">Exento</option>
+                  <option value="Proveedor del Exterior">Exterior</option>
+                </select></div>
+              <div class="vf-row span2"><label class="vf-label" for="m-prov">Razón social <b class="req">*</b></label>
+                <input class="vf-input" id="m-prov" placeholder="Se completa solo si el CUIT ya está cargado"/></div>
+              <div class="vf-row span2"><label class="vf-label" for="m-cuit-receptor">CUIT receptor <span class="vf-hint">opcional</span></label>
+                <input class="vf-input mono-in" id="m-cuit-receptor" placeholder="30719078369" maxlength="11" inputmode="numeric"/>
+                <span class="vf-help">Si se completa y no es <strong>30719078369</strong> (Radio Aconcagua), la carga se rechaza.</span></div>
+            </div>
+          </section>
+
+          <section class="vw-sec">
+            <div class="vw-sec-title">Importes</div>
+            <div class="vw-grid">
+              <div class="vf-row"><label class="vf-label" for="m-total">Total <b class="req">*</b></label>
+                <input class="vf-input num-in vf-highlight" id="m-total" type="number" step="0.01" placeholder="0,00" inputmode="decimal"
+                  oninput="calcularDesdeTotal()"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-tasa-iva">Tasa de IVA</label>
+                <select class="vf-input" id="m-tasa-iva" onchange="document.getElementById('m-total')?.value ? calcularDesdeTotal() : calcularIVA()">
+                  <option value="">Sin IVA (Monotributo / Exento)</option>
+                  <option value="21">21 %</option>
+                  <option value="10.5">10,5 %</option>
+                  <option value="27">27 %</option>
+                </select></div>
+              <div class="vf-row"><label class="vf-label" for="m-neto">Neto gravado</label>
+                <input class="vf-input num-in" id="m-neto" type="number" step="0.01" placeholder="0,00" inputmode="decimal"
+                  oninput="calcularIVA()"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-iva21">IVA <span class="vf-hint">calculado</span></label>
+                <input class="vf-input num-in" id="m-iva21" type="number" step="0.01" placeholder="0,00" readonly tabindex="-1"
+                  title="Se calcula solo: Neto × Tasa"/></div>
+              <!-- Campos ocultos usados por guardarManual() -->
+              <input id="m-iva105" type="hidden" value="0"/>
+              <input id="m-iva27"  type="hidden" value="0"/>
+              <div class="vf-row span2"><label class="vf-label" for="m-otros">Otros impuestos</label>
+                <input class="vf-input num-in" id="m-otros" type="number" step="0.01" placeholder="0,00" inputmode="decimal"
+                  oninput="document.getElementById('m-total')?.value ? calcularDesdeTotal() : calcularIVA()"/></div>
+              <div class="vf-help span2">Escribí el <strong>total</strong> y elegí la tasa: el neto y el IVA se calculan solos (o al revés, desde el neto).</div>
+            </div>
+          </section>
+
+          <section class="vw-sec">
+            <div class="vw-sec-title">Clasificación</div>
+            <div class="vw-grid">
+              <div class="vf-row span2"><label class="vf-label" for="m-concepto">Concepto / Servicio</label>
+                <input class="vf-input" id="m-concepto" placeholder="Ej: Pauta publicitaria, Servicio de limpieza, Honorarios…"/></div>
+              <div class="vf-row"><label class="vf-label" for="m-periodo">Período contable</label>
+                <select class="vf-input" id="m-periodo" title="Solo se muestran los períodos abiertos"></select></div>
+              <div class="vf-row"><label class="vf-label" for="m-centro">Centro de costo</label>
+                <select class="vf-input" id="m-centro">
+                  <option value="">— Seleccionar —</option>
+                  <option>Administración</option>
+                  <option>Comercial / Ventas</option>
+                  <option>Programación / Contenidos</option>
+                  <option>Técnica</option>
+                  <option>Producción</option>
+                  <option>Dirección</option>
+                  <option>RRHH</option>
+                  <option>Sistemas</option>
+                </select></div>
+              <div class="vf-row span2"><label class="vf-label" for="m-categoria">Categoría de gasto</label>
+                <select class="vf-input" id="m-categoria">
+                  <option value="">— Seleccionar —</option>
+                  <option>Servicios Profesionales / Honorarios</option>
+                  <option>Publicidad y Marketing</option>
+                  <option>Alquileres</option>
+                  <option>Suministros y Materiales</option>
+                  <option>Tecnología y Telecomunicaciones</option>
+                  <option>Mantenimiento y Reparaciones</option>
+                  <option>Logística y Transporte</option>
+                  <option>Seguros</option>
+                  <option>Impuestos y Tasas</option>
+                  <option>Gastos Bancarios</option>
+                  <option>Capacitación</option>
+                  <option>Otros Gastos</option>
+                </select></div>
+            </div>
+          </section>
+        </div>
+        <div class="mf-foot">
+          <span id="manual-error" class="mf-error"></span>
+          <button class="btn btn-ghost" onclick="limpiarManual()">✕ Limpiar</button>
+          <button class="btn btn-primary" id="btn-manual-save" onclick="guardarManual()">💾 Guardar factura</button>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- TAB TABLA -->
@@ -1218,7 +1408,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
           <th>Acciones</th>
         </tr></thead>
         <tbody id="table-body">
-          <tr><td colspan="13" class="empty">⚙ Configure Google Sheets en la pestaña "Configuración" para comenzar</td></tr>
+          <tr><td colspan="13" class="empty">Cargando facturas…</td></tr>
         </tbody>
       </table>
     </div>
@@ -1417,7 +1607,8 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
 
   <!-- TAB PROVEEDORES -->
   <div class="panel" id="tab-proveedores">
-    <div class="prov-layout">
+    <div class="prov-layout" id="prov-layout">
+      <button class="prov-back" id="prov-back" type="button">← Todos los proveedores</button>
 
       <!-- Lista lateral de proveedores -->
       <div class="prov-lista">
@@ -1459,6 +1650,45 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
   </div>
 
 
+  <!-- TAB CONTABLE -->
+  <div class="panel" id="tab-contable" style="display:none">
+    <div class="ct-head">
+      <div>
+        <h2>📒 Contable</h2>
+        <div class="ct-sub">Períodos contables, centros de costo y categorías de gasto</div>
+      </div>
+      <span class="ct-sync" id="ct-sync"></span>
+    </div>
+    <div id="ct-banner"></div>
+    <div class="ct-grid">
+      <section class="ct-card ct-card-periodos">
+        <div class="ct-card-head">
+          <h3>🗓 Períodos contables</h3>
+          <div class="ct-open-form" id="ct-open-form">
+            <input type="month" id="ct-new-periodo" class="ct-in" title="Mes a abrir"/>
+            <button class="btn btn-primary btn-sm" id="ct-btn-abrir">+ Abrir período</button>
+          </div>
+        </div>
+        <div class="ct-help">Solo se pueden imputar facturas a períodos <strong>abiertos</strong>. En un período cerrado no se pueden cargar ni modificar facturas; sí se pueden seguir pagando y conciliando.</div>
+        <div id="ct-periodos" class="ct-list"></div>
+      </section>
+      <section class="ct-card" data-cat="centros">
+        <div class="ct-card-head">
+          <h3>🏷 Centros de costo</h3>
+          <button class="btn btn-ghost btn-sm" data-ct-new="centros">+ Nuevo</button>
+        </div>
+        <div id="ct-centros" class="ct-list"></div>
+      </section>
+      <section class="ct-card" data-cat="categorias">
+        <div class="ct-card-head">
+          <h3>🗂 Categorías de gasto</h3>
+          <button class="btn btn-ghost btn-sm" data-ct-new="categorias">+ Nueva</button>
+        </div>
+        <div id="ct-categorias" class="ct-list"></div>
+      </section>
+    </div>
+  </div>
+
   <!-- TAB AUDITORÍA -->
   <div class="panel" id="tab-auditoria">
     <div class="toolbar" style="margin-bottom:12px">
@@ -1475,10 +1705,11 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
         <option value="compensacion">Compensación</option>
         <option value="aprobacion">Aprobación</option>
         <option value="rechazo">Rechazo</option>
+        <option value="contable">Contable</option>
       </select>
       <button class="btn btn-success btn-sm" id="btn-export-audit">⬇ Exportar Excel</button>
-      <button class="btn btn-danger btn-sm" id="btn-clear-audit"
-        style="opacity:.7" title="Borrar log de auditoría">🗑 Limpiar log</button>
+      <button class="btn btn-ghost btn-sm" id="btn-clear-audit"
+        style="color:var(--red)" title="Borra el registro guardado en este navegador (solo administradores)">🗑 Limpiar log</button>
     </div>
     <div style="background:var(--surface);border:1px solid var(--border);
       border-radius:var(--r);overflow:hidden">
@@ -1499,6 +1730,14 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <h2 style="font-size:16px;font-weight:700">⚙ Administración del Sistema</h2>
       <button class="btn btn-primary btn-sm" onclick="abrirModalNuevoUsuario()">+ Nuevo usuario</button>
+    </div>
+    <!-- Usuarios -->
+    <div class="admin-section">
+      <div class="admin-section-head">
+        <h3>👥 Usuarios</h3>
+        <span id="admin-user-count" style="font-size:12px;color:var(--muted)"></span>
+      </div>
+      <div id="admin-user-list"></div>
     </div>
     <!-- Importar Excel -->
     <div class="admin-section" style="margin-bottom:16px">
@@ -1525,14 +1764,6 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
       </div>
     </div>
 
-    <!-- Usuarios -->
-    <div class="admin-section">
-      <div class="admin-section-head">
-        <h3>👥 Usuarios</h3>
-        <span id="admin-user-count" style="font-size:12px;color:var(--muted)"></span>
-      </div>
-      <div id="admin-user-list"></div>
-    </div>
   </div>
 
 </div><!-- /main -->
@@ -1544,6 +1775,11 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
     <div class="vw-head-txt">
       <h3 id="viewer-title">Seleccione una factura</h3>
       <div class="vw-head-sub"><span id="vw-estado-bdg"></span><span id="vw-head-prov"></span></div>
+    </div>
+    <div class="vw-nav" id="vw-nav">
+      <button class="btn-icon" id="btn-vw-prev" title="Factura anterior (←)">‹</button>
+      <span class="vw-nav-pos" id="vw-nav-pos"></span>
+      <button class="btn-icon" id="btn-vw-next" title="Factura siguiente (→)">›</button>
     </div>
     <div class="vw-more-wrap">
       <button class="btn-icon" id="btn-vw-more" title="Más acciones" aria-haspopup="menu">⋯</button>
@@ -1657,8 +1893,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.35px;padding:10px 11p
         <div class="vf-row span2"><label class="vf-label" for="vw-concepto">Concepto / Servicio</label>
           <input class="vf-input" id="vw-concepto" placeholder="Pauta publicitaria, Honorarios…"/></div>
         <div class="vf-row"><label class="vf-label" for="vw-periodo">Período contable</label>
-          <input class="vf-input mono-in" type="text" id="vw-periodo" placeholder="MM/AAAA"
-            maxlength="7" pattern="\d{2}/\d{4}" title="Mes y año (MM/AAAA)"/></div>
+          <select class="vf-input" id="vw-periodo" title="Solo se muestran los períodos abiertos"></select></div>
         <div class="vf-row"><label class="vf-label" for="vw-centro">Centro de costo</label>
           <select class="vf-input" id="vw-centro">
             <option value="">— Seleccionar —</option>
@@ -2871,6 +3106,10 @@ async function processAllOCR() {
       // Período contable = mes de carga (no el de emisión)
       const _hoyP = new Date();
       campos.periodo_contable = _hoyP.getFullYear() + '-' + String(_hoyP.getMonth()+1).padStart(2,'0');
+      if (typeof ctAbierto === 'function' && !ctAbierto(campos.periodo_contable)) {
+        warns.push('El período ' + periodoToInput(campos.periodo_contable) + ' está cerrado: asigná un período abierto');
+        campos.periodo_contable = '';
+      }
       // ── BLOQUEO FACTURA B ────────────────────────────────────────────
       if (campos.tipo && /\bB\b/.test(campos.tipo)
           && !campos.tipo.includes('Cup') && !campos.tipo.includes('Débito')) {
@@ -3834,7 +4073,7 @@ function renderTable() {
   const slice=sorted.slice((_page-1)*PAGE_SZ,_page*PAGE_SZ);
   const tbody=document.getElementById('table-body');
   if(!slice.length){
-    tbody.innerHTML=`<tr><td colspan="13" class="empty">No se encontraron facturas</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="13" class="empty">${window.uiEmpty ? uiEmpty('revision') : 'No se encontraron facturas'}</td></tr>`;
   } else {
     tbody.innerHTML=slice.map(inv=>`
     <tr data-id="${inv.id}" class="${_viewerId===inv.id?'selected':''}" style="cursor:pointer"
@@ -3973,9 +4212,7 @@ function openViewer(id, readonly=false) {
   const _condIVAOpts = ["Responsable Monotributo","Responsable Inscripto",
     "Responsable No Inscripto","Sujeto Exento","Proveedor del Exterior"];
   const _condRaw = (inv.condicion_iva||'').trim();
-  const _condNorm = _condIVAOpts.find(o =>
-    o.toLowerCase() === _condRaw.toLowerCase() ||
-    _condRaw.toLowerCase().includes(o.split(' ')[1]?.toLowerCase()||'')) || _condRaw;
+  const _condNorm = _condIvaGuess(_condRaw) || _condRaw;
   set('vw-condiva', _condNorm);
   set('vw-femision',toDateInput(inv.fecha_emision));
   set('vw-neto',netoEfectivo(inv)??'');set('vw-iva21',inv.iva21??'');
@@ -4585,7 +4822,7 @@ function renderPagar() {
 
   const tbody = document.getElementById('pagar-tbody');
   if (!slice.length) {
-    tbody.innerHTML = '<tr><td colspan="13" class="empty">No hay facturas revisadas pendientes de pago</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="13" class="empty">${window.uiEmpty ? uiEmpty('pagar') : 'No hay facturas revisadas pendientes de pago'}</td></tr>`;
   } else {
     tbody.innerHTML = slice.map(inv => `
     <tr data-id="${inv.id}" onclick="openViewer(${inv.id},true)"
@@ -4749,7 +4986,7 @@ function renderPagadas() {
 
   const tbody = document.getElementById('pagadas-tbody');
   if (!slice.length) {
-    tbody.innerHTML = '<tr><td colspan="12" class="empty">No hay facturas pagadas aún</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="12" class="empty">${window.uiEmpty ? uiEmpty('pagadas') : 'No hay facturas pagadas aún'}</td></tr>`;
   } else {
     tbody.innerHTML = slice.map(inv=>`
     <tr onclick="openViewer(${inv.id},true)" style="cursor:pointer" title="Clic para ver en el visor">
@@ -6058,13 +6295,26 @@ const COND_IVA_OPTS = [
   'Sujeto Exento',
   'Proveedor del Exterior',
 ];
+// Normaliza la condición IVA a una de las opciones (exacta primero, luego por palabra clave)
+function _condIvaGuess(raw) {
+  const low = String(raw||'').trim().toLowerCase();
+  if (!low) return '';
+  const exact = COND_IVA_OPTS.find(o => o.toLowerCase() === low);
+  if (exact) return exact;
+  if (low.includes('monotrib'))   return 'Responsable Monotributo';
+  if (low.includes('no inscrip')) return 'Responsable No Inscripto';
+  if (low.includes('inscrip'))    return 'Responsable Inscripto';
+  if (low.includes('exent'))      return 'Sujeto Exento';
+  if (low.includes('exterior'))   return 'Proveedor del Exterior';
+  return '';
+}
 function _buildCondIVAOptions(selected) {
   const sel = (selected||'').trim();
+  // Coincidencia exacta primero; si no hay, aproximada (evita que "Inscripto" marque "No Inscripto")
+  const match = _condIvaGuess(sel);
   let h = '<option value="">' + (sel ? '' : '— Seleccionar —') + '</option>';
   COND_IVA_OPTS.forEach(o => {
-    const isSelected = sel.toLowerCase() === o.toLowerCase() ||
-      (sel && o.toLowerCase().includes(sel.toLowerCase().split(' ')[1]||''));
-    h += '<option value="' + o + '"' + (isSelected ? ' selected' : '') + '>' + o + '</option>';
+    h += '<option value="' + o + '"' + (o === match ? ' selected' : '') + '>' + o + '</option>';
   });
   return h;
 }
@@ -6165,7 +6415,7 @@ function renderDetalleProv(cuit) {
         </div>
         <div class="prov-dato">
           <label>Condición IVA</label>
-          <select id="pd-condiva-${cuit}" style="width:100%;padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer">' + _buildCondIVAOptions(prov.condicion_iva||'') + '</select>
+          <select id="pd-condiva-${cuit}" style="width:100%;padding:7px 9px;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;outline:none;cursor:pointer">${_buildCondIVAOptions(prov.condicion_iva||'')}</select>
         </div>
         <div class="prov-dato">
           <label>📞 Teléfono / Celular</label>
@@ -6499,6 +6749,7 @@ function registrarAudit(tipo, descripcion, datos={}) {
     tipo,
     descripcion,
     datos,       // info extra: { facturaId, proveedor, importe, etc. }
+    usuario:     (typeof getSesion === 'function' && getSesion()?.nombre) || '',
   };
   log.push(entry);
   saveAuditLog(log);
@@ -6527,54 +6778,69 @@ function switchTab(id) {
 }
 
 function renderAuditoria() {
-  const q      = (document.getElementById('audit-search')||{value:''}).value.toLowerCase();
+  const q        = (document.getElementById('audit-search')||{value:''}).value.toLowerCase();
   const filtTipo = (document.getElementById('audit-tipo')||{value:''}).value;
-  const log    = loadAuditLog().reverse(); // más reciente primero
+  const log      = loadAuditLog().reverse(); // más reciente primero
+  // "Limpiar log" solo para administradores
+  const _clr = document.getElementById('btn-clear-audit');
+  if (_clr) _clr.style.display = (typeof puedo === 'function' && puedo('admin_usuarios')) ? '' : 'none';
 
   const filtrado = log.filter(e => {
     if (filtTipo && e.tipo !== filtTipo) return false;
     if (q) {
-      const texto = [e.descripcion, e.tipo, JSON.stringify(e.datos||{})].join(' ').toLowerCase();
+      const texto = [e.descripcion, e.tipo, e.usuario, JSON.stringify(e.datos||{})].join(' ').toLowerCase();
       if (!texto.includes(q)) return false;
     }
     return true;
   });
 
   const countEl = document.getElementById('audit-count');
-  if (countEl) countEl.textContent = `${filtrado.length} registros`;
+  if (countEl) countEl.textContent = `${filtrado.length} registro${filtrado.length===1?'':'s'}`;
 
   const listEl = document.getElementById('audit-list');
   if (!listEl) return;
 
   if (!filtrado.length) {
-    listEl.innerHTML = '<div class="empty">No hay registros que coincidan</div>';
+    listEl.innerHTML = `<div class="empty">${typeof uiEmpty === 'function' ? uiEmpty('auditoria') : 'No hay registros que coincidan'}</div>`;
     return;
   }
 
-  listEl.innerHTML = filtrado.map(e => {
-    const t    = AUDIT_TIPOS[e.tipo] || { icon:'📋', label:e.tipo };
+  // Agrupar por día: "Hoy", "Ayer", "Lunes 9 de noviembre"…
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const diaLabel = f => {
+    const x = new Date(f); x.setHours(0,0,0,0);
+    const diff = Math.round((hoy - x) / 864e5);
+    if (diff === 0) return 'Hoy';
+    if (diff === 1) return 'Ayer';
+    const t = x.toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long' });
+    return t.charAt(0).toUpperCase() + t.slice(1) + (x.getFullYear() !== hoy.getFullYear() ? ' de ' + x.getFullYear() : '');
+  };
+  let html = '', lastDay = '';
+  filtrado.forEach(e => {
     const fecha = new Date(e.timestamp);
-    const fechaStr = fecha.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
-    const horaStr  = fecha.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});
-    const datos = e.datos || {};
-    let detalle = '';
-    if (datos.facturaId)  detalle += `Factura #${datos.facturaId} `;
-    if (datos.proveedor)  detalle += `• ${datos.proveedor} `;
-    if (datos.importe)    detalle += `• ${fmtMoney(datos.importe)} `;
-    if (datos.campo)      detalle += `• Campo: ${datos.campo} `;
-    if (datos.de)         detalle += `• ${datos.de} → ${datos.a} `;
-    return `<div class="audit-row">
+    const dl = diaLabel(fecha);
+    if (dl !== lastDay) { html += `<div class="audit-day">${dl}</div>`; lastDay = dl; }
+    const t     = AUDIT_TIPOS[e.tipo] || { icon:'📋', label:e.tipo };
+    const hora  = fecha.toLocaleTimeString('es-AR', { hour:'2-digit', minute:'2-digit' });
+    const d     = e.datos || {};
+    const desc  = String(e.descripcion || '');
+    const chips = [];
+    if (d.proveedor && !desc.includes(d.proveedor)) chips.push(`<span class="a-chip">🏢 ${d.proveedor}</span>`);
+    if (d.importe)  chips.push(`<span class="a-chip">${fmtMoney(d.importe)}</span>`);
+    if (d.campo)    chips.push(`<span class="a-chip">Campo: ${d.campo}</span>`);
+    if (d.de && d.a && !desc.includes(String(d.a))) chips.push(`<span class="a-chip">${d.de} → ${d.a}</span>`);
+    const fid   = parseInt(d.facturaId);
+    const verOk = fid && DB.invoices.some(i => i.id === fid);
+    html += `<div class="audit-row t-${e.tipo}${verOk ? ' clickable' : ''}"${verOk ? ` onclick="openViewer(${fid},true)" title="Ver factura #${fid}"` : ''}>
       <span class="audit-icon">${t.icon}</span>
       <div class="audit-body">
-        <div class="audit-action">${e.descripcion}</div>
-        ${detalle ? `<div class="audit-detail">${detalle.trim()}</div>` : ''}
+        <div class="audit-action">${desc}</div>
+        <div class="audit-meta"><span class="a-type">${t.label}</span>${e.usuario ? `<span class="a-user">· ${e.usuario}</span>` : ''}${chips.join('')}</div>
       </div>
-      <div style="text-align:right;flex-shrink:0">
-        <div class="audit-time">${fechaStr}</div>
-        <div class="audit-time">${horaStr}</div>
-      </div>
+      <div class="audit-side"><div class="audit-time">${hora}</div>${verOk ? '<div class="audit-go">Ver ›</div>' : ''}</div>
     </div>`;
-  }).join('');
+  });
+  listEl.innerHTML = html;
 }
 
 // Listeners de auditoría
@@ -6594,7 +6860,7 @@ document.getElementById('btn-export-audit')?.addEventListener('click', () => {
   const log = loadAuditLog().reverse();
   if (!log.length) { toast('No hay registros para exportar','warn'); return; }
   const wb  = XLSX.utils.book_new();
-  const header = ['Fecha','Hora','Tipo','Descripción','Factura ID','Proveedor','Importe','Campo','De','A'];
+  const header = ['Fecha','Hora','Tipo','Descripción','Factura ID','Proveedor','Importe','Campo','De','A','Usuario'];
   const rows = log.map(e => {
     const f = new Date(e.timestamp);
     const d = e.datos||{};
@@ -6604,7 +6870,7 @@ document.getElementById('btn-export-audit')?.addEventListener('click', () => {
       AUDIT_TIPOS[e.tipo]?.label||e.tipo,
       e.descripcion,
       d.facturaId||'', d.proveedor||'',
-      d.importe||'', d.campo||'', d.de||'', d.a||'',
+      d.importe||'', d.campo||'', d.de||'', d.a||'', e.usuario||'',
     ];
   });
   const ws = XLSX.utils.aoa_to_sheet([header,...rows]);
@@ -7168,7 +7434,7 @@ function onTipoChange(prefix) {
     // Formulario manual: ocultar/mostrar filas de CAE
     ['m-cae','m-vcae'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.closest('div[style]').style.opacity = sinCae ? '.35' : '1';
+      if (el) (el.closest('.vf-row') || el.closest('div[style]')).style.opacity = sinCae ? '.35' : '1';
       if (el) el.disabled = sinCae;
       if (sinCae && el) el.value = '';
     });
@@ -8301,6 +8567,7 @@ const PERMISOS = {
   ver_auditoria:      'Ver auditoría',
   ver_reportes:       'Ver reportes',
   editar_categorias:  'Editar categorías y centros de costo',
+  gestionar_contable: 'Abrir y cerrar períodos contables',
   eliminar_facturas:  'Eliminar facturas',
   admin_usuarios:     'Administrar usuarios',
 };
@@ -8310,7 +8577,7 @@ const ROL_PERMISOS = {
   operador: ['cargar_facturas','revisar_facturas','configurar_pago','generar_orden',
              'ver_proveedores','editar_proveedores'],
   aprobador: ['aprobar_pago','ver_proveedores','generar_orden'],
-  control_gestion: ['ver_proveedores','ver_auditoria','ver_reportes','editar_categorias'],
+  control_gestion: ['ver_proveedores','ver_auditoria','ver_reportes','editar_categorias','gestionar_contable'],
   admin: Object.keys(PERMISOS),
 };
 
@@ -8652,6 +8919,7 @@ const PERMISOS_LABELS = {
   ver_auditoria:      '📋 Ver auditoría',
   ver_reportes:       '📊 Ver reportes',
   editar_categorias:  '🏷 Editar categorías y centros de costo',
+  gestionar_contable: '📒 Abrir y cerrar períodos contables',
   eliminar_facturas:  '🗑 Eliminar facturas',
   admin_usuarios:     '⚙ Administrar usuarios',
 };
@@ -8665,38 +8933,36 @@ const ROL_LABELS = {
 };
 
 function renderAdminPanel() {
-  const users = loadUsuarios() || [];
+  const users  = loadUsuarios() || [];
   const sesion = getSesion();
 
   const countEl = document.getElementById('admin-user-count');
-  if (countEl) countEl.textContent = users.length + ' usuario(s)';
+  if (countEl) countEl.textContent = users.length + (users.length === 1 ? ' usuario' : ' usuarios');
 
   const listEl = document.getElementById('admin-user-list');
   if (!listEl) return;
 
   listEl.innerHTML = users.map(u => {
-    const esMiUsuario = u.id === sesion?.userId;
-    const rolLabel = ROL_LABELS[u.rol] || u.rol;
-    const permCount = (u.permisos||[]).length;
-    return '<div class="admin-user-row">' +
-      '<div style="width:36px;height:36px;border-radius:50%;background:var(--surface2);' +
-      'border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;' +
-      'font-size:16px;font-weight:800;color:var(--accent);flex-shrink:0">' +
-      (u.nombre[0]||'?').toUpperCase() + '</div>' +
-      '<div class="admin-user-info">' +
-      '<div class="admin-user-name">' + u.nombre +
-      (esMiUsuario ? ' <span style="font-size:10px;color:var(--accent)">(vos)</span>' : '') +
-      '</div>' +
-      '<div class="admin-user-meta">@' + u.usuario + ' — ' + rolLabel +
-      ' — ' + permCount + ' permiso(s)' +
-      (!u.activo ? ' — <span style="color:var(--red)">Inactivo</span>' : '') + '</div>' +
-      '</div>' +
-      '<div style="display:flex;gap:6px">' +
-      '<button class="btn btn-ghost btn-sm" onclick="abrirModalEditarUsuario(' + "'" + u.id + "'" + ')">✏️</button>' +
-      (!esMiUsuario ? '<button class="btn btn-ghost btn-sm" style="color:var(--red)" ' +
-        'onclick="eliminarUsuario(' + "'" + u.id + "'" + ')" title="Eliminar usuario">🗑</button>' : '') +
-      '</div>' +
-      '</div>';
+    const yo       = u.id === sesion?.userId;
+    const rolLabel = ROL_LABELS[u.rol] || u.rol || '—';
+    const perms    = (u.permisos && u.permisos.length) ? u.permisos.length : (ROL_PERMISOS[u.rol] || []).length;
+    const ini      = String(u.nombre || '?').trim().split(/\s+/).slice(0,2).map(w => w[0] || '').join('').toUpperCase() || '?';
+    const activo   = u.activo !== false;
+    return `<div class="admin-user-row${activo ? '' : ' inactive'}">
+      <div class="au-avatar">${ini}</div>
+      <div class="admin-user-info">
+        <div class="admin-user-name">${u.nombre}${yo ? ' <span class="au-you">vos</span>' : ''}</div>
+        <div class="admin-user-meta">@${u.usuario} · ${perms} permiso${perms === 1 ? '' : 's'}</div>
+      </div>
+      <div class="au-tags">
+        <span class="au-role r-${u.rol || 'x'}">${rolLabel}</span>
+        <span class="au-state ${activo ? 'on' : 'off'}">${activo ? 'Activo' : 'Inactivo'}</span>
+      </div>
+      <div class="au-actions">
+        <button class="btn btn-ghost btn-sm" onclick="abrirModalEditarUsuario('${u.id}')">✏️ Editar</button>
+        ${!yo ? `<button class="btn btn-ghost btn-sm au-del" onclick="eliminarUsuario('${u.id}')" title="Eliminar usuario">🗑</button>` : ''}
+      </div>
+    </div>`;
   }).join('');
 }
 
@@ -9071,10 +9337,8 @@ async function aplicarImportacion(cambios) {
   const _modificadas = DB.invoices.filter(i => cambios.some(ch => ch.id === i.id));
   if (SCRIPT_URL && _modificadas.length) {
     try {
-      await apiCall('saveMany', { invoices: _modificadas.map(inv => ({
-        id: inv.id, periodo_contable: inv.periodo_contable, categoria: inv.categoria,
-        centro_costo: inv.centro_costo, concepto: inv.concepto, observaciones: inv.observaciones
-      }))});
+      // Enviar la factura COMPLETA: saveMany reescribe la fila entera en Sheets
+      await apiCall('saveMany', { invoices: _modificadas.map(inv => ({ ...inv, _blob: undefined })) });
     } catch(e) { console.warn('Error guardando importación:', e); }
   }
   statusEl.textContent = `✅ ${ok} factura(s) actualizadas correctamente`;
@@ -9175,8 +9439,7 @@ function renderCircuito() {
   if (!tbody) return;
 
   if (!items.length) {
-    tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:40px;color:var(--muted)">
-      No hay facturas en circuito de pago</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="12" class="empty">${window.uiEmpty ? uiEmpty('circuito') : 'No hay facturas en circuito de pago'}</td></tr>`;
     return;
   }
 
@@ -9185,8 +9448,8 @@ function renderCircuito() {
     const dp  = getDatosProv(inv.cuit);
     const cbu = dp.cbu || inv.cbu || '—';
     const envio = inv.fecha_circuito ? fmtDate(inv.fecha_circuito) : '—';
-    return `<tr class="${idx%2===0?'even':'odd'}">
-      <td><input type="checkbox" class="cb-circuito" data-id="${inv.id}"/></td>
+    return `<tr class="${idx%2===0?'even':'odd'}" data-id="${inv.id}" onclick="openViewer(${inv.id},true)" style="cursor:pointer" title="Clic para ver la factura">
+      <td onclick="event.stopPropagation()"><input type="checkbox" class="cb-circuito" data-id="${inv.id}"/></td>
       <td>${inv.id}</td>
       <td style="font-size:11px">${inv.tipo||'—'}</td>
       <td class="mono" style="font-size:11px">${inv.numero_factura||'—'}</td>
@@ -9199,7 +9462,7 @@ function renderCircuito() {
       <td style="font-size:11px">${cfg ? resumenConfig(cfg) : '💳 Transferencia'}</td>
       <td class="mono" style="font-size:10px">${cbu}</td>
       <td style="white-space:nowrap;font-size:11px">${envio}</td>
-      <td>
+      <td onclick="event.stopPropagation()">
         <div style="display:flex;gap:4px">
           <button class="btn btn-success btn-sm" style="font-size:11px"
             onclick="exportarYPagarUna(${inv.id})" title="Exportar y marcar como pagada">📊</button>
@@ -9733,7 +9996,10 @@ document.addEventListener('click', e => {
     const bg = BACKGROUND.test(action), wr = WRITES.test(action);
     if (!bg){ netN++; netBar.classList.add('on'); }
     if (wr){ saveN++; paintSave('saving'); }
+    const token = {};
+    try { window.dispatchEvent(new CustomEvent('ui-net', { detail:{ phase:'start', action, bg, wr, token } })); } catch(e){}
     const done = ok => {
+      try { window.dispatchEvent(new CustomEvent('ui-net', { detail:{ phase:'end', action, bg, wr, token, ok } })); } catch(e){}
       if (!bg){ netN = Math.max(0, netN-1); if (!netN) netBar.classList.remove('on'); }
       if (wr){
         saveN = Math.max(0, saveN-1); if (!ok) saveFail = true;
@@ -9956,11 +10222,6 @@ document.addEventListener('click', e => {
     tbRev.addEventListener('change', paintF); tbRev.addEventListener('input', paintF); paintF();
   }
 
-  // ── PROVEEDORES: en móvil, bajar al detalle al elegir uno ────────────
-  document.addEventListener('click', e => {
-    if (!isMobile() || !e.target.closest('#prov-items .prov-item')) return;
-    setTimeout(() => $('#prov-detalle')?.scrollIntoView({ behavior:'smooth', block:'start' }), 80);
-  });
 
   // ── VISOR: botón "atrás" del teléfono lo cierra ──────────────────────
   const vp = $('#viewer-panel'); let vwPushed = false;
@@ -10016,6 +10277,7 @@ document.addEventListener('click', e => {
     saveBtn.textContent = d ? '💾 Guardar cambios' : '💾 Guardar';
   }
   window.uiVisorDirty = () => dirty;
+  window.uiVisorClean = () => setDirty(false);
 
   // ── IVA: una sola tasa (los 3 campos originales quedan para el guardado) ──
   const tasaSel = $('vw-tasa-iva'), ivaIn = $('vw-iva'), mix = $('vw-iva-mix'), rowIva = $('vw-row-iva');
@@ -10127,8 +10389,10 @@ document.addEventListener('click', e => {
     refreshFoot();
   }
   function paintClsEdit(inv, ro){
-    clsEditable = !!ro && CLS_STATES.includes(inv.estado_rev) && canEditCls();
+    const perCerrado = typeof ctAbierto === 'function' && inv.periodo_contable && !ctAbierto(inv.periodo_contable);
+    clsEditable = !!ro && CLS_STATES.includes(inv.estado_rev) && canEditCls() && !perCerrado;
     clsSec.classList.toggle('ro-editable', clsEditable);
+    clsSec.classList.toggle('ct-locked', !!(ro && perCerrado));
     if (ro) CLS.forEach(f => {
       const el = $(f.id);
       el.readOnly = !clsEditable; if (el.tagName === 'SELECT') el.disabled = !clsEditable;
@@ -10142,6 +10406,10 @@ document.addEventListener('click', e => {
     const per = cambios.find(c => c.campo === 'periodo_contable');
     if (per && per.val && !/^\d{2}\/\d{4}$/.test(per.val)){
       toast('El período contable tiene que tener el formato MM/AAAA (ej: 10/2026)', 'warn', 4500);
+      $('vw-periodo').focus(); return;
+    }
+    if (per && per.val && typeof ctAbierto === 'function' && !ctAbierto(per.val)){
+      toast(`El período ${per.val} no está abierto. Elegí un período abierto.`, 'error', 5000);
       $('vw-periodo').focus(); return;
     }
     const fecha = new Date().toLocaleString('es-AR');
@@ -10238,6 +10506,798 @@ document.addEventListener('click', e => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') more.classList.remove('on'); });
 })();
 </script>
+<script id="ui-v2-fase2">
+/* ═══════════════════════════════════════════════════════════════════
+   UI v2 — Fase 2: selector de columnas · navegación ‹ › en el visor ·
+   Proveedores en el celular como lista → detalle
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const isMobile = () => window.matchMedia('(max-width:767px)').matches;
+
+  // ── SELECTOR DE COLUMNAS ────────────────────────────────────────────
+  const TABLES = {
+    'main-table':     { where:'#tab-table .toolbar',  hidden:['estado_ocr','cae','vto_cae','fecha_carga'] },
+    'pagar-table':    { where:'#tab-pagar .toolbar',  hidden:['cae','vto_cae'] },
+    'circuito-table': { where:'#tab-circuito > div:first-child > div:last-child', hidden:[] },
+    'pagadas-table':  { where:'#tab-pagadas .toolbar', hidden:['cae','iva21'] },
+  };
+  const LOCKED = ['sel','proveedor','total','acciones','accion'];
+  const LS = 'ra_cols_v1';
+  let prefs = {}; try { prefs = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch(e){ prefs = {}; }
+  const hiddenOf = tid => Array.isArray(prefs[tid]) ? prefs[tid] : TABLES[tid].hidden;
+  const styleEl = document.createElement('style'); styleEl.id = 'ui-cols-style'; document.head.appendChild(styleEl);
+  function paintCols(){
+    const rules = [];
+    Object.keys(TABLES).forEach(tid => hiddenOf(tid).forEach(k => rules.push(`#${tid} [data-k="${k}"]{display:none}`)));
+    styleEl.textContent = rules.length ? `@media (min-width:768px){${rules.join('')}}` : '';
+  }
+  function savePrefs(){ try { localStorage.setItem(LS, JSON.stringify(prefs)); } catch(e){} }
+  paintCols();
+
+  const pop = document.createElement('div'); pop.className = 'cols-pop'; pop.id = 'ui-cols-pop'; document.body.appendChild(pop);
+  let popTid = null;
+  function colsOf(tid){
+    const t = $(tid); if (!t || !t.tHead) return [];
+    return [...t.tHead.rows[0].cells].map(th => ({ k: th.dataset.k, l: th.textContent.trim() }))
+      .filter(c => c.k && c.k !== 'sel' && c.l);
+  }
+  function renderPop(){
+    const hid = hiddenOf(popTid), cols = colsOf(popTid);
+    const vis = cols.filter(c => !hid.includes(c.k)).length;
+    pop.innerHTML = `<div class="cp-title">Columnas visibles</div>` + cols.map(c => {
+      const locked = LOCKED.includes(c.k);
+      return `<label class="cp-item${locked?' locked':''}"><input type="checkbox" data-k="${c.k}" ${hid.includes(c.k)?'':'checked'} ${locked?'disabled':''}/>
+        ${c.l}${locked?'<span class="cp-lock">siempre</span>':''}</label>`;
+    }).join('') + `<div class="cp-foot"><span>${vis} de ${cols.length} visibles</span><button class="cp-reset" type="button">Restablecer</button></div>`;
+  }
+  function openPop(tid, btn){
+    if (pop.classList.contains('on') && popTid === tid){ pop.classList.remove('on'); return; }
+    popTid = tid; renderPop();
+    const r = btn.getBoundingClientRect();
+    pop.style.top = (r.bottom + 6) + 'px';
+    pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 250)) + 'px';
+    pop.classList.add('on');
+  }
+  pop.addEventListener('change', e => {
+    const k = e.target.dataset.k; if (!k) return;
+    const hid = new Set(hiddenOf(popTid));
+    e.target.checked ? hid.delete(k) : hid.add(k);
+    prefs[popTid] = [...hid]; savePrefs(); paintCols(); renderPop();
+  });
+  pop.addEventListener('click', e => {
+    if (!e.target.closest('.cp-reset')) return;
+    delete prefs[popTid]; savePrefs(); paintCols(); renderPop();
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#ui-cols-pop') && !e.target.closest('.tb-cols-btn')) pop.classList.remove('on');
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') pop.classList.remove('on'); });
+  window.addEventListener('resize', () => pop.classList.remove('on'));
+  Object.entries(TABLES).forEach(([tid, cfg]) => {
+    const host = document.querySelector(cfg.where); if (!host) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-ghost btn-sm tb-cols-btn tb-hide-mobile';
+    b.title = 'Elegir qué columnas ver en esta tabla';
+    b.innerHTML = '▦ Columnas';
+    b.addEventListener('click', e => { e.stopPropagation(); openPop(tid, b); });
+    host.appendChild(b);
+  });
+
+  // ── VISOR: ‹ anterior / siguiente › dentro de la lista actual ───────
+  let navList = [];
+  const rowId = tr => +(tr.dataset.id || (/openViewer\((\d+)/.exec(tr.getAttribute('onclick') || '') || [])[1] || 0);
+  function listFromDom(){
+    const panel = document.querySelector('.panel.active'); if (!panel) return [];
+    return [...panel.querySelectorAll('tbody tr')].map(rowId).filter(Boolean)
+      .filter((id, i, a) => a.indexOf(id) === i);
+  }
+  const exists = id => typeof DB !== 'undefined' && DB.invoices.some(i => i.id === id);
+  function step(dir){
+    const cur = _viewerId; const idx = navList.indexOf(cur); if (idx < 0) return null;
+    for (let i = idx + dir; i >= 0 && i < navList.length; i += dir) if (exists(navList[i])) return navList[i];
+    return null;
+  }
+  function paintNav(){
+    const nav = $('vw-nav'); if (!nav) return;
+    const idx = navList.indexOf(_viewerId);
+    nav.classList.toggle('hide', idx < 0 || navList.length < 2);
+    $('btn-vw-prev').disabled = !step(-1); $('btn-vw-next').disabled = !step(1);
+    $('vw-nav-pos').textContent = idx >= 0 ? `${idx + 1} de ${navList.length}` : '';
+  }
+  function go(dir){ const id = step(dir); if (id) openViewer(id, !!window._viewerReadonly); }
+  $('btn-vw-prev')?.addEventListener('click', () => go(-1));
+  $('btn-vw-next')?.addEventListener('click', () => go(1));
+  if (typeof openViewer === 'function'){
+    const _ov = openViewer;
+    openViewer = function(id){
+      const r = _ov.apply(this, arguments);
+      try {
+        if (_viewerId === id){
+          const dom = listFromDom();
+          if (dom.includes(id)) navList = dom; else if (!navList.includes(id)) navList = [];
+          paintNav();
+        }
+      } catch(e){}
+      return r;
+    };
+  }
+  // ← → para moverse cuando el foco no está en un campo
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const vp = $('viewer-panel'); if (!vp || vp.classList.contains('collapsed') || !_viewerId) return;
+    if (/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
+    if (document.querySelector('#modal-config-pago[style*="flex"],#modal-pago-parcial[style*="flex"],#modal-orden-pago[style*="flex"]')) return;
+    e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1);
+  });
+
+  // ── PROVEEDORES EN EL CELULAR: lista → detalle ──────────────────────
+  const layout = $('prov-layout'); let provPushed = false;
+  function showDetail(on){
+    if (!layout) return;
+    layout.classList.toggle('show-detail', on);
+    const m = $('main-scroll'); if (m) m.scrollTop = 0;
+  }
+  if (layout && typeof seleccionarProv === 'function'){
+    const _sel = seleccionarProv;
+    seleccionarProv = function(){
+      const r = _sel.apply(this, arguments);
+      if (isMobile()){
+        showDetail(true);
+        if (!provPushed){ try { history.pushState({ uiProv:1 }, ''); provPushed = true; } catch(e){} }
+      }
+      return r;
+    };
+    $('prov-back').addEventListener('click', () => {
+      if (provPushed && history.state && history.state.uiProv){ history.back(); return; }
+      provPushed = false; showDetail(false);
+    });
+    window.addEventListener('popstate', () => {
+      if (!provPushed) return;
+      if (history.state && history.state.uiProv) return;   // el "atrás" cerró el visor: seguimos en el detalle
+      provPushed = false; showDetail(false);
+    });
+  }
+})();
+</script>
+<script id="ui-v2-fase3">
+/* ═══════════════════════════════════════════════════════════════════
+   UI v2 — Fase 3: resumen en Cargar · estados vacíos · botones "ocupados"
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const val = id => (($(id) || {}).value || '').trim();
+  const can = p => { try { return puedo(p); } catch(e){ return true; } };
+  window.uiGoTab = id => { const t = document.querySelector(`.tab[data-tab="${id}"]`); if (t && t.style.display !== 'none') t.click(); };
+
+  // ── RESUMEN CLICABLE EN "CARGAR" ─────────────────────────────────────
+  const host = document.querySelector('#tab-upload > .stats-row');
+  const kpi = document.createElement('div'); kpi.className = 'kpi-row'; kpi.id = 'kpi-row';
+  const kpiTotal = document.createElement('div'); kpiTotal.className = 'kpi-total';
+  if (host){ host.before(kpi); host.before(kpiTotal); }
+  const EXCL_REV = ['REVISADA','PAGADA','PAGO PARCIAL','CANJE PARCIAL','CANJEADO','PEND. APROBACIÓN','EN CIRCUITO DE PAGO'];
+  const sum = arr => arr.reduce((a, i) => a + ((typeof totalEfectivo === 'function' ? totalEfectivo(i) : i.total) || 0), 0);
+  const short = n => typeof fmtMoneyShort === 'function' ? fmtMoneyShort(n) : '$' + Math.round(n);
+  function paintKpi(){
+    if (!host) return;
+    let inv = []; try { inv = DB.invoices || []; } catch(e){ return; }
+    const by = f => inv.filter(f);
+    const rev   = by(i => !EXCL_REV.includes(i.estado_rev));
+    const pagar = by(i => ['REVISADA','PAGO PARCIAL','CANJE PARCIAL','PEND. APROBACIÓN'].includes(i.estado_rev));
+    const circ  = by(i => i.estado_rev === 'EN CIRCUITO DE PAGO');
+    const pag   = by(i => ['PAGADA','CANJEADO','PAGO PARCIAL','CANJE PARCIAL'].includes(i.estado_rev));
+    const obs   = rev.filter(i => i.estado_rev === 'OBSERVADA').length;
+    const apr   = pagar.filter(i => i.estado_rev === 'PEND. APROBACIÓN').length;
+    const now = new Date();
+    const mes = pag.filter(i => { const d = i.fecha_pago && new Date(i.fecha_pago); return d && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); }).length;
+    const card = (cls, go, ico, lbl, arr, sub, alert) => {
+      const t = document.querySelector(`.tab[data-tab="${go}"]`); const ok = t && t.style.display !== 'none';
+      return `<button class="kpi ${cls}" data-go="${go}" ${ok ? '' : 'disabled'} title="${ok ? 'Ir a ' + lbl : ''}">
+        <span class="kpi-top"><span>${ico}</span><span>${lbl}</span>${ok ? '<span class="kpi-arrow">›</span>' : ''}</span>
+        <span class="kpi-n">${arr.length}</span><span class="kpi-amt">${short(sum(arr))}</span>
+        <span class="kpi-sub${alert ? ' alert' : ''}">${sub || ''}</span></button>`;
+    };
+    kpi.innerHTML =
+      card('k-rev','tab-table','🔎','En revisión', rev, obs ? `${obs} observada${obs>1?'s':''}` : '', obs) +
+      card('k-pagar','tab-pagar','💳','Por pagar', pagar, apr ? `${apr} para aprobar` : '', apr) +
+      card('k-circ','tab-circuito','🔄','En circuito', circ, '') +
+      card('k-pag','tab-pagadas','✅','Conciliadas', pag, mes ? `${mes} este mes` : '');
+    kpiTotal.textContent = `${inv.length} factura${inv.length === 1 ? '' : 's'} cargada${inv.length === 1 ? '' : 's'} en total`;
+  }
+  kpi.addEventListener('click', e => { const b = e.target.closest('.kpi[data-go]'); if (b && !b.disabled) uiGoTab(b.dataset.go); });
+  if (typeof updateStats === 'function'){
+    const _us = updateStats;
+    updateStats = function(){ const r = _us.apply(this, arguments); try { paintKpi(); } catch(e){} return r; };
+  }
+  paintKpi();
+
+  // ── CARGA MANUAL: recordar si quedó abierta ──────────────────────────
+  const mb = $('manual-box');
+  if (mb){
+    try { if (localStorage.getItem('ra_manual_open') === '1') mb.open = true; } catch(e){}
+    mb.addEventListener('toggle', () => { try { localStorage.setItem('ra_manual_open', mb.open ? '1' : '0'); } catch(e){} });
+    // Si aparece un error de validación, asegurarse de que se vea
+    const me = $('manual-error');
+    if (me) new MutationObserver(() => { if (me.textContent.trim()){ mb.open = true; me.scrollIntoView({ block:'nearest', behavior:'smooth' }); } })
+      .observe(me, { childList:true, characterData:true, subtree:true });
+  }
+
+  // ── ESTADOS VACÍOS CON CONTEXTO ──────────────────────────────────────
+  const box = (ico, title, text, btn) =>
+    `<div class="ux-empty"><div class="ux-ico">${ico}</div><div class="ux-title">${title}</div>${text ? `<div class="ux-text">${text}</div>` : ''}${btn || ''}</div>`;
+  const btn = (label, js) => `<button class="btn btn-ghost btn-sm ux-btn" onclick="${js}">${label}</button>`;
+  const REV_FILTERS = ['search','f-categoria','f-centro','f-rev','f-tipo','f-fecha-desde','f-fecha-hasta','f-fecha-rapido'];
+  window.uiEmpty = function(kind){
+    if (kind === 'revision'){
+      if (REV_FILTERS.some(id => val(id)))
+        return box('🔎','Sin resultados','Ninguna factura pendiente coincide con la búsqueda o los filtros.', btn('✕ Limpiar filtros',"uiClearFilters('revision')"));
+      return box('🎉','Todo revisado','No hay facturas esperando revisión.', can('cargar_facturas') ? btn('📤 Cargar facturas',"uiGoTab('tab-upload')") : '');
+    }
+    if (kind === 'pagar'){
+      if (val('search-pagar')) return box('🔎','Sin resultados','Ninguna factura por pagar coincide con la búsqueda.', btn('✕ Limpiar búsqueda',"uiClearFilters('pagar')"));
+      return box('💳','Nada por pagar','Cuando marques una factura como revisada, aparece acá para configurar el pago.');
+    }
+    if (kind === 'pagadas'){
+      if (val('search-pagadas')) return box('🔎','Sin resultados','Ninguna factura conciliada coincide con la búsqueda.', btn('✕ Limpiar búsqueda',"uiClearFilters('pagadas')"));
+      return box('✅','Todavía no hay facturas conciliadas','Aparecen acá cuando se confirma el pago.');
+    }
+    if (kind === 'circuito')
+      return box('🔄','No hay órdenes en circuito','Desde Por pagar, seleccioná facturas y tocá “Enviar a circuito de pago”.', btn('💳 Ir a Por pagar',"uiGoTab('tab-pagar')"));
+    if (kind === 'auditoria'){
+      if (val('audit-search') || val('audit-tipo')) return box('🔎','Sin resultados','No hay registros que coincidan.', btn('✕ Limpiar filtros',"uiClearFilters('auditoria')"));
+      return box('📋','Todavía no hay registros','Cada carga, edición, aprobación o pago queda registrado acá.');
+    }
+    return '';
+  };
+  window.uiClearFilters = function(kind){
+    const clear = ids => ids.forEach(id => { const el = $(id); if (el) el.value = ''; });
+    if (kind === 'revision'){
+      clear(REV_FILTERS); try { _page = 1; } catch(e){}
+      $('f-rev')?.dispatchEvent(new Event('change', { bubbles:true }));
+      renderTable();
+    }
+    if (kind === 'pagar'){ clear(['search-pagar']); try { _pagarPage = 1; } catch(e){} renderPagar(); }
+    if (kind === 'pagadas'){ clear(['search-pagadas']); try { _pagadasPage = 1; } catch(e){} renderPagadas(); }
+    if (kind === 'auditoria'){ clear(['audit-search','audit-tipo']); renderAuditoria(); }
+  };
+
+  // ── BOTONES "OCUPADOS": el botón que disparó un guardado muestra ⟳ ───
+  //    y no acepta otro clic hasta que termina (evita envíos dobles)
+  const SKIP = '.tab,.bn-item,.um-tile,#bn-more,#btn-vw-more,#btn-close-viewer,#btn-vw-prev,#btn-vw-next,.tb-filter-btn,.tb-cols-btn,.cp-reset,.user-chip,#btn-theme';
+  let last = null;
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.btn, .um-item');
+    if (b && !b.closest(SKIP) && !b.matches(SKIP)) last = { el:b, t:performance.now() };
+  }, true);
+  const WINDOW = (typeof SAVE_DEBOUNCE === 'number' ? SAVE_DEBOUNCE : 700) + 700;
+  const busy = new Map();
+  const unbusy = el => { el._busyN = Math.max(0, (el._busyN || 1) - 1); if (!el._busyN){ el.classList.remove('is-busy'); el.removeAttribute('aria-busy'); clearTimeout(el._busyT); } };
+  window.addEventListener('ui-net', e => {
+    const d = e.detail || {};
+    if (d.phase === 'start'){
+      if (d.bg || !last || performance.now() - last.t > WINDOW || !last.el.isConnected) return;
+      const el = last.el; last = null;
+      el._busyN = (el._busyN || 0) + 1; el.classList.add('is-busy'); el.setAttribute('aria-busy','true');
+      clearTimeout(el._busyT); el._busyT = setTimeout(() => { el._busyN = 1; unbusy(el); }, 30000);
+      busy.set(d.token, el);
+    } else if (d.phase === 'end'){
+      const el = busy.get(d.token); if (!el) return;
+      busy.delete(d.token); unbusy(el);
+    }
+  });
+})();
+</script>
+<script id="ui-v2-contable">
+/* ═══════════════════════════════════════════════════════════════════
+   CONTABLE — períodos (abrir / cerrar), centros de costo y categorías
+   de gasto (alta, baja, modificación) + reglas:
+   · No se cargan ni modifican facturas en un período cerrado o no abierto
+   · Para pasar de Revisión a Por pagar hacen falta período abierto,
+     centro de costo y categoría de gasto
+   Se guarda en Sheets con las acciones getContable / saveContable del
+   Apps Script (hoja "Contable_Config"); si el script no las tiene,
+   queda guardado en este navegador y se avisa.
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+  const $ = id => document.getElementById(id);
+  const LS = 'facturas_ocr_contable';
+  const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const DEF_CENTROS = ['Administración','Comercial / Ventas','Programación / Contenidos','Técnica','Producción','Dirección','RRHH','Sistemas'];
+  const DEF_CATS = ['Servicios Profesionales / Honorarios','Publicidad y Marketing','Alquileres','Suministros y Materiales',
+    'Tecnología y Telecomunicaciones','Mantenimiento y Reparaciones','Logística y Transporte','Seguros','Impuestos y Tasas',
+    'Gastos Bancarios','Capacitación','Otros Gastos'];
+  const POST = ['REVISADA','PEND. APROBACIÓN','EN CIRCUITO DE PAGO','PAGO PARCIAL','CANJE PARCIAL','PAGADA','CANJEADO'];
+  const enRevision = inv => !POST.includes(inv.estado_rev);
+  const can = p => { try { return puedo(p); } catch(e){ return false; } };
+  const canPer = () => can('gestionar_contable');
+  const canCat = () => can('gestionar_contable') || can('editar_categorias');
+  const me = () => { try { return getSesion()?.nombre || ''; } catch(e){ return ''; } };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const invs = () => { try { return DB.invoices || []; } catch(e){ return []; } };
+  const money = n => (typeof fmtMoneyShort === 'function') ? fmtMoneyShort(n) : '$' + Math.round(n);
+  const fdate = iso => { try { return new Date(iso).toLocaleDateString('es-AR'); } catch(e){ return ''; } };
+  const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  try { AUDIT_TIPOS.contable = { icon:'📒', label:'Contable' }; } catch(e){}
+
+  // ── Períodos: formato de clave "AAAA-MM" (igual que periodo_contable) ──
+  const keyOf = v => {
+    if (!v) return ''; const s = String(v).trim();
+    let m = s.match(/^(\d{4})-(\d{2})/); if (m) return m[1] + '-' + m[2];
+    m = s.match(/^(\d{1,2})\/(\d{4})$/); if (m) return m[2] + '-' + m[1].padStart(2, '0');
+    return '';
+  };
+  const toInput = k => k ? k.slice(5, 7) + '/' + k.slice(0, 4) : '';
+  const label   = k => k ? MESES[+k.slice(5, 7) - 1] + ' ' + k.slice(0, 4) : '';
+  const curKey  = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+
+  // ── Estado de la configuración ───────────────────────────────────────
+  let CT = null;          // configuración real (Sheets o este navegador)
+  let backend = null;     // null: sin probar · true: Apps Script OK · false: falta actualizarlo
+  let edit = null;        // { kind, id } fila en edición
+  function seed(){
+    const per = {};
+    const add = k => { if (k && !per[k]) per[k] = { estado:'abierto', abierto_por:'(inicial)', abierto_el:new Date().toISOString() }; };
+    invs().forEach(i => add(keyOf(i.periodo_contable))); add(curKey());
+    const mk = (defs, pref, field) => {
+      const names = [...defs];
+      invs().forEach(i => { const v = String(i[field] || '').trim(); if (v && !names.some(n => n.toLowerCase() === v.toLowerCase())) names.push(v); });
+      return names.map(n => ({ id:uid(pref), nombre:n, codigo:'', activo:true }));
+    };
+    return { version:1, periodos:per, centros:mk(DEF_CENTROS,'c','centro_costo'), categorias:mk(DEF_CATS,'k','categoria'),
+      actualizado:new Date().toISOString(), actualizado_por:me() || '(inicial)' };
+  }
+  const normalize = c => {
+    if (!c || typeof c !== 'object') return null;
+    c.periodos   = (c.periodos && typeof c.periodos === 'object') ? c.periodos : {};
+    c.centros    = Array.isArray(c.centros) ? c.centros : [];
+    c.categorias = Array.isArray(c.categorias) ? c.categorias : [];
+    return c;
+  };
+  try { CT = normalize(JSON.parse(localStorage.getItem(LS) || 'null')); } catch(e){ CT = null; }
+  const saveLocal = () => { try { localStorage.setItem(LS, JSON.stringify(CT)); } catch(e){} };
+  const cfg = () => CT || seed();                 // antes de inicializar: todo lo usado queda abierto
+
+  // ── API pública para el resto de la app ──────────────────────────────
+  window.ctEstado = v => {
+    const k = keyOf(v); if (!k) return 'vacio';
+    const p = cfg().periodos[k];
+    if (p) return p.estado === 'cerrado' ? 'cerrado' : 'abierto';
+    return k === curKey() ? 'abierto' : 'inexistente';
+  };
+  window.ctAbierto = v => ctEstado(v) === 'abierto';
+  const estadoTxt = v => ctEstado(v) === 'cerrado' ? 'está cerrado' : 'no está abierto';
+
+  // ── Sheets ───────────────────────────────────────────────────────────
+  const hasUrl = () => { try { return !!SCRIPT_URL; } catch(e){ return false; } };
+  async function pull(){
+    if (!hasUrl() || backend === false) return;
+    try {
+      const r = await apiCall('getContable', {});
+      if (r && r.error){ backend = false; return; }
+      backend = true;
+      const c = normalize(r && r.contable);
+      if (c){ CT = c; saveLocal(); }
+    } catch(e){ /* sin conexión: seguimos con lo local */ }
+  }
+  async function push(){
+    if (!hasUrl() || backend === false) return false;
+    try {
+      const r = await apiCall('saveContable', { contable: CT });
+      if (r && r.error){ backend = false; return false; }
+      backend = true; return true;
+    } catch(e){ toast('No se pudo guardar la configuración contable en Sheets: ' + e.message, 'error'); return false; }
+  }
+  async function sync(){
+    await pull();
+    if (!CT && invs().length){ CT = seed(); saveLocal(); if (backend !== false) await push(); }   // primera vez
+    refreshAll();
+  }
+  window.ctSync = sync;
+  async function mutate(fn, auditMsg, datos){
+    await pull();
+    if (!CT){ CT = seed(); }
+    if (fn(CT) === false) return false;
+    CT.actualizado = new Date().toISOString(); CT.actualizado_por = me();
+    saveLocal(); edit = null; refreshAll();
+    if (auditMsg){ try { registrarAudit('contable', auditMsg, datos || {}); } catch(e){} }
+    const ok = await push();
+    if (!ok && backend === false) toast('Se guardó solo en este navegador: falta actualizar el Apps Script para compartirlo.', 'warn', 6000);
+    refreshAll();
+    return true;
+  }
+
+  // ── Listas desplegables (visor, carga manual y filtros) ──────────────
+  function periodOptions(sel, current, emptyLbl = '— Sin asignar —'){
+    if (!sel) return;
+    const c = cfg(), cur = keyOf(current);
+    const keys = Object.entries(c.periodos).filter(([, p]) => p.estado !== 'cerrado').map(([k]) => k);
+    if (!c.periodos[curKey()]) keys.push(curKey());
+    const list = [...new Set(keys)].sort().reverse();
+    let h = `<option value="">${emptyLbl}</option>`;
+    if (cur && !list.includes(cur)) h += `<option value="${toInput(cur)}" disabled>${label(cur)} — ${ctEstado(cur) === 'cerrado' ? 'cerrado' : 'no abierto'}</option>`;
+    h += list.map(k => `<option value="${toInput(k)}">${label(k)}</option>`).join('');
+    sel.innerHTML = h;
+    sel.value = cur ? toInput(cur) : '';
+  }
+  function catOptions(sel, items, current, ph){
+    if (!sel) return;
+    const cur = String(current || '').trim();
+    const act = items.filter(x => x.activo !== false);
+    let h = `<option value="">${ph}</option>` +
+      act.map(x => `<option value="${esc(x.nombre)}">${esc(x.nombre)}${x.codigo ? ' · ' + esc(x.codigo) : ''}</option>`).join('');
+    if (cur && !act.some(x => x.nombre === cur)) h += `<option value="${esc(cur)}" disabled>${esc(cur)} — dado de baja</option>`;
+    sel.innerHTML = h; sel.value = cur;
+  }
+  function filterOptions(sel, items, field, ph){
+    if (!sel) return;
+    const cur = sel.value;
+    const names = items.map(x => x.nombre);
+    invs().forEach(i => { const v = String(i[field] || '').trim(); if (v && !names.includes(v)) names.push(v); });
+    sel.innerHTML = `<option value="">${ph}</option>` + names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    sel.value = names.includes(cur) ? cur : '';
+  }
+  function refreshSelects(){
+    const c = cfg();
+    const mp = $('m-periodo');
+    if (mp){ const v = mp.value || toInput(curKey()); periodOptions(mp, ctAbierto(v) ? v : ''); }
+    catOptions($('m-centro'), c.centros, $('m-centro')?.value, '— Seleccionar —');
+    catOptions($('m-categoria'), c.categorias, $('m-categoria')?.value, '— Seleccionar —');
+    filterOptions($('f-centro'), c.centros, 'centro_costo', 'Todos los centros');
+    filterOptions($('f-categoria'), c.categorias, 'categoria', 'Todas las categorías');
+    const vp = $('viewer-panel');
+    if (vp && !vp.classList.contains('collapsed') && _viewerId){
+      periodOptions($('vw-periodo'), $('vw-periodo').value);
+      catOptions($('vw-centro'), c.centros, $('vw-centro').value, '— Seleccionar —');
+      catOptions($('vw-categoria'), c.categorias, $('vw-categoria').value, '— Seleccionar —');
+    }
+  }
+
+  // ── Reglas: qué falta para pasar a "Por pagar" ───────────────────────
+  function faltantes(src){
+    const f = [], est = ctEstado(src.periodo);
+    if (est === 'vacio') f.push({ k:'periodo', t:'período contable', c:'período' });
+    else if (est !== 'abierto') f.push({ k:'periodo', t:`un período abierto (${toInput(keyOf(src.periodo))} ${estadoTxt(src.periodo)})`, c:'período abierto' });
+    if (!String(src.centro || '').trim()) f.push({ k:'centro', t:'centro de costo', c:'centro' });
+    if (!String(src.categoria || '').trim()) f.push({ k:'categoria', t:'categoría de gasto', c:'categoría' });
+    return f;
+  }
+  window.ctFaltantes = inv => faltantes({ periodo:inv.periodo_contable, centro:inv.centro_costo, categoria:inv.categoria });
+  const formSrc = () => ({ periodo:$('vw-periodo').value, centro:$('vw-centro').value, categoria:$('vw-categoria').value });
+  const viewerOpenFor = id => _viewerId === id && !$('viewer-panel').classList.contains('collapsed');
+  const FIELD = { periodo:'vw-periodo', centro:'vw-centro', categoria:'vw-categoria' };
+  function marcar(f){
+    Object.values(FIELD).forEach(i => $(i)?.classList.remove('vf-missing'));
+    f.forEach(x => $(FIELD[x.k])?.classList.add('vf-missing'));
+    const first = f[0] && $(FIELD[f[0].k]);
+    if (first){ first.scrollIntoView({ block:'center', behavior:'smooth' }); setTimeout(() => first.focus({ preventScroll:true }), 350); }
+  }
+  Object.values(FIELD).forEach(i => $(i)?.addEventListener('change', e => e.target.classList.remove('vf-missing')));
+  function bloquear(id, f){
+    toast(`Para pasar a Por pagar falta: ${f.map(x => x.t).join(', ')}.`, 'error', 7000);
+    if (!viewerOpenFor(id) || window._viewerReadonly) openViewer(id, false);
+    setTimeout(() => marcar(f), 60);
+  }
+
+  // setEstado(…, 'REVISADA') desde la tabla o el visor
+  if (typeof setEstado === 'function'){
+    const _se = setEstado;
+    setEstado = async function(id, estado){
+      if (estado === 'REVISADA'){
+        const inv = invs().find(i => i.id === id);
+        if (inv && enRevision(inv)){
+          const f = faltantes(viewerOpenFor(id) ? formSrc() : { periodo:inv.periodo_contable, centro:inv.centro_costo, categoria:inv.categoria });
+          if (f.length){ bloquear(id, f); return; }
+        }
+      }
+      return _se.apply(this, arguments);
+    };
+  }
+  // Clics del visor (se revisan antes que los demás manejadores)
+  document.addEventListener('click', e => {
+    const rev  = e.target.closest && e.target.closest('#btn-vw-rev');
+    const save = e.target.closest && e.target.closest('#btn-vw-save');
+    if (!rev && !save) return;
+    if (!_viewerId) return;
+    const inv = invs().find(i => i.id === _viewerId); if (!inv) return;
+    if (rev && enRevision(inv)){
+      const f = faltantes(formSrc());
+      if (f.length){ e.stopImmediatePropagation(); e.preventDefault(); bloquear(_viewerId, f); }
+      return;
+    }
+    if (save && !window._viewerReadonly){
+      const per = $('vw-periodo').value;
+      if (per && !ctAbierto(per)){
+        e.stopImmediatePropagation(); e.preventDefault();
+        toast(`El período ${per} ${estadoTxt(per)}. Elegí un período abierto para guardar.`, 'error', 6000);
+        marcar([{ k:'periodo' }]);
+      }
+    }
+  }, true);
+
+  // Carga manual: período abierto
+  if (typeof guardarManual === 'function'){
+    const _gm = guardarManual;
+    guardarManual = function(){
+      const sel = $('m-periodo'), per = sel ? sel.value : '';
+      if (per && !ctAbierto(per)){
+        const err = $('manual-error'); if (err) err.textContent = `El período ${per} ${estadoTxt(per)}. Elegí un período abierto.`;
+        sel.classList.add('vf-missing'); return;
+      }
+      sel?.classList.remove('vf-missing');
+      return _gm.apply(this, arguments);
+    };
+  }
+  // Importación de Excel: no tocar facturas de períodos cerrados
+  if (typeof aplicarImportacion === 'function'){
+    const _ai = aplicarImportacion;
+    aplicarImportacion = async function(cambios){
+      if (!Array.isArray(cambios)) return _ai.apply(this, arguments);
+      const ok = [], skip = [];
+      cambios.forEach(ch => {
+        const cur = ch.inv && ch.inv.periodo_contable, up = ch.updates || {};
+        const bad = (cur && ctEstado(cur) === 'cerrado') || ('periodo_contable' in up && up.periodo_contable && !ctAbierto(up.periodo_contable));
+        (bad ? skip : ok).push(ch);
+      });
+      if (skip.length) toast(`${skip.length} fila(s) no se aplicaron porque el período está cerrado o no está abierto (ID ${skip.slice(0, 8).map(c => c.id).join(', ')}${skip.length > 8 ? '…' : ''}).`, 'warn', 9000);
+      if (!ok.length){ const st = $('admin-import-status'); if (st) st.textContent = 'No se aplicó ningún cambio (períodos cerrados).'; return; }
+      return _ai.call(this, ok);
+    };
+  }
+
+  // Visor: preparar las listas ANTES de que se carguen los valores de la factura
+  if (typeof openViewer === 'function'){
+    const _ov = openViewer;
+    openViewer = function(id){
+      if (window.uiVisorDirty && uiVisorDirty() && id !== _viewerId){
+        if (!confirm('Tenés cambios sin guardar en la factura abierta. ¿Descartarlos?')) return;
+        window.uiVisorClean && uiVisorClean();
+      }
+      try {
+        const inv = invs().find(i => i.id === id), c = cfg();
+        if (inv){
+          periodOptions($('vw-periodo'), inv.periodo_contable);
+          catOptions($('vw-centro'), c.centros, inv.centro_costo, '— Seleccionar —');
+          catOptions($('vw-categoria'), c.categorias, inv.categoria, '— Seleccionar —');
+        }
+      } catch(e){}
+      const r = _ov.apply(this, arguments);
+      Object.values(FIELD).forEach(i => $(i)?.classList.remove('vf-missing'));
+      return r;
+    };
+  }
+
+  // Revisión: marcar en la tabla qué le falta a cada factura
+  function paintFaltas(){
+    const tb = $('table-body'); if (!tb) return;
+    tb.querySelectorAll('.ct-falta').forEach(x => x.remove());
+    tb.querySelectorAll('tr[data-id]').forEach(tr => {
+      const inv = invs().find(i => i.id === +tr.dataset.id); if (!inv) return;
+      const f = ctFaltantes(inv); if (!f.length) return;
+      const td = tr.cells[6]; if (!td) return;
+      const tag = document.createElement('div'); tag.className = 'ct-falta';
+      tag.title = 'Para pasar a Por pagar falta: ' + f.map(x => x.t).join(', ');
+      tag.textContent = '⚠ Falta ' + f.map(x => x.c).join(', ');
+      td.appendChild(tag);
+    });
+  }
+  const tbody = $('table-body');
+  if (tbody){ let pend = false; new MutationObserver(m => {
+    if (m.every(r => [...r.addedNodes].every(n => n.classList && n.classList.contains('ct-falta')))) return;
+    if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; paintFaltas(); });
+  }).observe(tbody, { childList:true, subtree:true }); }
+
+  // ── Pestaña Contable ─────────────────────────────────────────────────
+  function render(){
+    const panel = $('tab-contable'); if (!panel) return;
+    const c = cfg();
+    $('ct-banner').innerHTML = backend === false
+      ? `<div class="ct-banner">⚠ <div><b>Falta actualizar el Apps Script.</b> Esta configuración se está guardando solo en este navegador; para que la vean todos los usuarios hay que agregar las acciones <code>getContable</code> y <code>saveContable</code> al script.</div></div>` : '';
+    $('ct-sync').textContent = c.actualizado ? `Última modificación: ${fdate(c.actualizado)}${c.actualizado_por ? ' · ' + c.actualizado_por : ''}` : '';
+    $('ct-open-form').style.display = canPer() ? '' : 'none';
+    panel.querySelectorAll('[data-ct-new]').forEach(b => b.style.display = canCat() ? '' : 'none');
+
+    // Períodos
+    const st = {}; let sinPer = 0;
+    invs().forEach(i => {
+      const k = keyOf(i.periodo_contable); if (!k){ sinPer++; return; }
+      const s = st[k] || (st[k] = { n:0, total:0, rev:0 });
+      s.n++; s.total += (typeof totalEfectivo === 'function' ? totalEfectivo(i) : i.total) || 0; if (enRevision(i)) s.rev++;
+    });
+    const keys = [...new Set([...Object.keys(c.periodos), ...Object.keys(st), curKey()])].sort().reverse();
+    let h = keys.map(k => {
+      const p = c.periodos[k], s = st[k] || { n:0, total:0, rev:0 };
+      const est = p ? (p.estado === 'cerrado' ? 'closed' : 'open') : (k === curKey() ? 'open' : 'none');
+      const pill = est === 'open' ? '<span class="ct-pill open">Abierto</span>' : est === 'closed' ? '<span class="ct-pill closed">🔒 Cerrado</span>' : '<span class="ct-pill none">No abierto</span>';
+      const meta = [`${s.n} factura${s.n === 1 ? '' : 's'}${s.n ? ' · ' + money(s.total) : ''}`];
+      if (s.rev) meta.push(`<span class="warn">${s.rev} sin revisar</span>`);
+      if (est === 'closed' && p.cerrado_el) meta.push(`Cerrado el ${fdate(p.cerrado_el)}${p.cerrado_por ? ' por ' + esc(p.cerrado_por) : ''}`);
+      let act = '';
+      if (canPer()){
+        if (est === 'open')   act = `<button class="btn btn-ghost btn-sm" data-act="cerrar" data-k="${k}">🔒 Cerrar</button>`;
+        if (est === 'closed') act = `<button class="btn btn-ghost btn-sm" data-act="reabrir" data-k="${k}">🔓 Reabrir</button>`;
+        if (est === 'none')   act = `<button class="btn btn-ghost btn-sm" data-act="abrir" data-k="${k}">Abrir</button>`;
+      }
+      return `<div class="ct-row${est === 'closed' ? ' is-closed' : ''}"><div class="ct-main"><div class="ct-name">${label(k)}</div>
+        <div class="ct-meta">${meta.join('<span>·</span>')}</div></div>${pill}<div class="ct-actions">${act}</div></div>`;
+    }).join('');
+    if (sinPer) h += `<div class="ct-row"><div class="ct-main"><div class="ct-name">Sin período asignado</div>
+      <div class="ct-meta"><span class="warn">${sinPer} factura${sinPer === 1 ? '' : 's'} sin período contable</span></div></div></div>`;
+    $('ct-periodos').innerHTML = h || '<div class="ct-empty">Todavía no hay períodos.</div>';
+
+    renderCat('centros', 'centro_costo');
+    renderCat('categorias', 'categoria');
+  }
+  function renderCat(kind, field){
+    const c = cfg(), list = c[kind], el = $('ct-' + kind); if (!el) return;
+    const uso = {}; invs().forEach(i => { const v = String(i[field] || '').trim(); if (v) uso[v] = (uso[v] || 0) + 1; });
+    const sing = kind === 'centros' ? 'centro de costo' : 'categoría';
+    const formRow = (x) => `<div class="ct-row"><div class="ct-edit">
+        <input class="ct-in" data-f="nombre" placeholder="Nombre del ${sing}" value="${esc(x ? x.nombre : '')}" maxlength="80"/>
+        <input class="ct-in code" data-f="codigo" placeholder="Código (opcional)" value="${esc(x ? x.codigo || '' : '')}" maxlength="20"/>
+      </div><div class="ct-actions">
+        <button class="btn btn-ghost btn-sm" data-act="cancel">Cancelar</button>
+        <button class="btn btn-primary btn-sm" data-act="save" data-kind="${kind}" data-id="${x ? x.id : 'new'}">Guardar</button>
+      </div></div>`;
+    let h = (edit && edit.kind === kind && edit.id === 'new') ? formRow(null) : '';
+    const sorted = [...list].sort((a, b) => (b.activo !== false) - (a.activo !== false) || a.nombre.localeCompare(b.nombre, 'es'));
+    h += sorted.map(x => {
+      if (edit && edit.kind === kind && edit.id === x.id) return formRow(x);
+      const n = uso[x.nombre] || 0, on = x.activo !== false;
+      let act = '';
+      if (canCat()){
+        act = `<button class="btn btn-ghost btn-sm" data-act="edit" data-kind="${kind}" data-id="${x.id}" title="Modificar">✏️</button>` +
+          (on ? `<button class="btn btn-ghost btn-sm" data-act="baja" data-kind="${kind}" data-id="${x.id}">Dar de baja</button>`
+              : `<button class="btn btn-ghost btn-sm" data-act="alta" data-kind="${kind}" data-id="${x.id}">Reactivar</button>`) +
+          (n === 0 ? `<button class="btn btn-ghost btn-sm" data-act="del" data-kind="${kind}" data-id="${x.id}" title="Eliminar" style="color:var(--red)">🗑</button>` : '');
+      }
+      return `<div class="ct-row${on ? '' : ' is-off'}"><div class="ct-main"><div class="ct-name">${esc(x.nombre)}${x.codigo ? `<span class="ct-code">${esc(x.codigo)}</span>` : ''}</div>
+        <div class="ct-meta">${n} factura${n === 1 ? '' : 's'}</div></div>
+        <span class="ct-pill ${on ? 'on' : 'off'}">${on ? 'Activo' : 'Dado de baja'}</span><div class="ct-actions">${act}</div></div>`;
+    }).join('');
+    el.innerHTML = h || `<div class="ct-empty">No hay ${kind === 'centros' ? 'centros de costo' : 'categorías'} cargados.</div>`;
+    const inp = el.querySelector('.ct-edit input'); if (inp) setTimeout(() => inp.focus(), 30);
+  }
+  function refreshAll(){
+    try { refreshSelects(); } catch(e){ console.warn('[Contable]', e); }
+    try { paintFaltas(); } catch(e){}
+    if ($('tab-contable')?.classList.contains('active')) render();
+  }
+
+  // Acciones de la pestaña
+  const panel = $('tab-contable');
+  const findItem = (kind, id) => cfg()[kind].find(x => x.id === id);
+  async function abrirPeriodo(k){
+    if (!k) return;
+    const p = cfg().periodos[k];
+    if (p && p.estado !== 'cerrado'){ toast(`${label(k)} ya está abierto`, 'info'); return; }
+    if (p && p.estado === 'cerrado') return reabrir(k);
+    await mutate(c => { c.periodos[k] = { estado:'abierto', abierto_por:me(), abierto_el:new Date().toISOString() }; },
+      `Período ${toInput(k)} abierto`, { periodo:k });
+    toast(`✅ ${label(k)} abierto`, 'success');
+  }
+  async function cerrar(k){
+    const rev = invs().filter(i => keyOf(i.periodo_contable) === k && enRevision(i)).length;
+    const msg = rev
+      ? `Hay ${rev} factura(s) de ${label(k)} sin revisar. Al cerrar el período ya no se van a poder revisar ni modificar con este período (habrá que asignarles uno abierto).\n\n¿Cerrar ${label(k)} igual?`
+      : `¿Cerrar el período ${label(k)}?\n\nNo se van a poder cargar ni modificar facturas de ese período. Sí se van a poder seguir pagando y conciliando.`;
+    if (!confirm(msg)) return;
+    await mutate(c => { const p = c.periodos[k] || {}; c.periodos[k] = { ...p, estado:'cerrado', cerrado_por:me(), cerrado_el:new Date().toISOString() }; },
+      `Período ${toInput(k)} cerrado`, { periodo:k });
+    toast(`🔒 ${label(k)} cerrado`, 'success');
+  }
+  async function reabrir(k){
+    if (!confirm(`¿Reabrir el período ${label(k)}?\n\nSe van a poder volver a cargar y modificar facturas de ese período.`)) return;
+    await mutate(c => { const p = c.periodos[k] || {}; c.periodos[k] = { ...p, estado:'abierto', reabierto_por:me(), reabierto_el:new Date().toISOString() }; },
+      `Período ${toInput(k)} reabierto`, { periodo:k });
+    toast(`🔓 ${label(k)} reabierto`, 'success');
+  }
+  async function guardarItem(kind, id, row){
+    const nombre = row.querySelector('[data-f="nombre"]').value.trim().replace(/\s+/g, ' ');
+    const codigo = row.querySelector('[data-f="codigo"]').value.trim();
+    const field = kind === 'centros' ? 'centro_costo' : 'categoria';
+    const sing  = kind === 'centros' ? 'Centro de costo' : 'Categoría';
+    if (!nombre){ toast('Escribí un nombre', 'warn'); return; }
+    const dup = cfg()[kind].find(x => x.nombre.toLowerCase() === nombre.toLowerCase() && x.id !== id);
+    if (dup){ toast(`Ya existe "${dup.nombre}"`, 'warn'); return; }
+    if (id === 'new'){
+      await mutate(c => { c[kind].push({ id:uid(kind === 'centros' ? 'c' : 'k'), nombre, codigo, activo:true }); },
+        `${sing} "${nombre}" creado${kind === 'categorias' ? 'a' : ''}`, { nombre });
+      toast(`✅ ${sing} "${nombre}" agregad${kind === 'categorias' ? 'a' : 'o'}`, 'success');
+      return;
+    }
+    const x = findItem(kind, id); if (!x) return;
+    const viejo = x.nombre;
+    const afectadas = nombre !== viejo ? invs().filter(i => String(i[field] || '').trim() === viejo) : [];
+    if (afectadas.length && !confirm(`"${viejo}" está en ${afectadas.length} factura(s). Se va a cambiar también en esas facturas.\n\n¿Continuar?`)) return;
+    const ok = await mutate(c => { const it = c[kind].find(y => y.id === id); if (!it) return false; it.nombre = nombre; it.codigo = codigo; },
+      nombre !== viejo ? `${sing} renombrad${kind === 'categorias' ? 'a' : 'o'}: "${viejo}" → "${nombre}"` : `${sing} "${nombre}" modificad${kind === 'categorias' ? 'a' : 'o'}`,
+      { de:viejo, a:nombre });
+    if (ok && afectadas.length){
+      const fecha = new Date().toLocaleString('es-AR');
+      afectadas.forEach(inv => {
+        inv.historial = inv.historial || [];
+        inv.historial.push({ campo:field, label:sing, viejo, nuevo:nombre, fecha });
+        inv[field] = nombre;
+        try { saveInvoiceToSheets(inv); } catch(e){}
+      });
+      try { updateLocalCache(); renderTable(); } catch(e){}
+      // Si una de esas facturas está abierta en el visor, mostrar el nombre nuevo
+      const vsel = $(field === 'centro_costo' ? 'vw-centro' : 'vw-categoria');
+      if (vsel && vsel.value === viejo) catOptions(vsel, cfg()[kind], nombre, '— Seleccionar —');
+      refreshAll();
+      toast(`✅ Actualizado en ${afectadas.length} factura(s)`, 'success');
+    }
+  }
+  panel?.addEventListener('click', async e => {
+    const nb = e.target.closest('[data-ct-new]');
+    if (nb){ edit = { kind:nb.dataset.ctNew, id:'new' }; renderCat(nb.dataset.ctNew, nb.dataset.ctNew === 'centros' ? 'centro_costo' : 'categoria'); return; }
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act, k = b.dataset.k, kind = b.dataset.kind, id = b.dataset.id;
+    if (a === 'abrir') return abrirPeriodo(k);
+    if (a === 'cerrar') return cerrar(k);
+    if (a === 'reabrir') return reabrir(k);
+    if (a === 'cancel'){ edit = null; render(); return; }
+    if (a === 'edit'){ edit = { kind, id }; render(); return; }
+    if (a === 'save') return guardarItem(kind, id, b.closest('.ct-row'));
+    const x = findItem(kind, id); if (!x) return;
+    const sing = kind === 'centros' ? 'Centro de costo' : 'Categoría', fem = kind === 'categorias' ? 'a' : 'o';
+    if (a === 'baja'){
+      await mutate(c => { const it = c[kind].find(y => y.id === id); if (it) it.activo = false; }, `${sing} "${x.nombre}" dad${fem} de baja`, { nombre:x.nombre });
+      toast(`"${x.nombre}" ya no aparece para elegir. Las facturas que lo tienen lo conservan.`, 'info', 5000);
+    }
+    if (a === 'alta'){
+      await mutate(c => { const it = c[kind].find(y => y.id === id); if (it) it.activo = true; }, `${sing} "${x.nombre}" reactivad${fem}`, { nombre:x.nombre });
+      toast(`✅ "${x.nombre}" reactivad${fem}`, 'success');
+    }
+    if (a === 'del'){
+      if (!confirm(`¿Eliminar "${x.nombre}"? No lo usa ninguna factura.`)) return;
+      await mutate(c => { c[kind] = c[kind].filter(y => y.id !== id); }, `${sing} "${x.nombre}" eliminad${fem}`, { nombre:x.nombre });
+    }
+  });
+  panel?.addEventListener('keydown', e => {
+    if (!e.target.closest('.ct-edit')) return;
+    if (e.key === 'Enter'){ e.preventDefault(); e.target.closest('.ct-row').querySelector('[data-act="save"]')?.click(); }
+    if (e.key === 'Escape'){ edit = null; render(); }
+  });
+  $('ct-btn-abrir')?.addEventListener('click', () => {
+    const v = $('ct-new-periodo').value; if (!v){ toast('Elegí el mes a abrir', 'warn'); $('ct-new-periodo').focus(); return; }
+    abrirPeriodo(keyOf(v));
+  });
+  { const np = $('ct-new-periodo'); if (np){ const d = new Date(); d.setMonth(d.getMonth() + 1); np.value = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); } }
+
+  // ── Conexión con el resto de la app ──────────────────────────────────
+  if (typeof aplicarPermisos === 'function'){
+    const _ap = aplicarPermisos;
+    aplicarPermisos = function(){
+      const r = _ap.apply(this, arguments);
+      const t = $('tab-btn-contable'); if (t) t.style.display = (canPer() || canCat()) ? '' : 'none';
+      return r;
+    };
+  }
+  if (typeof switchTab === 'function'){
+    const _sw = switchTab;
+    switchTab = function(id){
+      const r = _sw.apply(this, arguments);
+      if (id === 'tab-contable'){ edit = null; render(); sync(); }
+      return r;
+    };
+  }
+  if (typeof loadFromSheets === 'function'){
+    const _lf = loadFromSheets;
+    loadFromSheets = async function(){
+      const r = await _lf.apply(this, arguments);
+      try { await sync(); } catch(e){}
+      return r;
+    };
+  }
+  // La carga manual arranca en el mes actual (si está abierto)
+  refreshSelects();
+  { const mp = $('m-periodo'); if (mp && !mp.value && ctAbierto(curKey())) mp.value = toInput(curKey()); }
+})();
+</script>
+
+
+
 
 </body>
 </html>
